@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const map = document.querySelector('#svg-map');
+  const mapStage = document.querySelector('.representatives-map-stage');
   const popover = document.querySelector('.representatives-popover');
   const popoverTitle = popover?.querySelector('.representatives-popover-title');
   const popoverPhone = popover?.querySelector('.representatives-popover-phone span');
@@ -20,6 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (
     !map ||
+    !mapStage ||
     !popover ||
     !popoverTitle ||
     !popoverPhone ||
@@ -51,6 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const hidePopover = () => {
     clearPopoverClose();
     popover.classList.remove('is-visible');
+    mapStage.classList.remove('is-popover-open');
     popover.setAttribute('aria-hidden', 'true');
     popoverWhatsapp.tabIndex = -1;
   };
@@ -74,6 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
     popoverWhatsapp.setAttribute('aria-label', `Falar no WhatsApp com o representante de ${stateName}`);
     popoverWhatsapp.tabIndex = 0;
     popover.classList.add('is-visible');
+    mapStage.classList.add('is-popover-open');
     popover.setAttribute('aria-hidden', 'false');
   };
 
