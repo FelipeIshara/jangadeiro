@@ -49,9 +49,9 @@ registrando a decisão tomada. O README contém os frames e o histórico técnic
     Instagram principal e LinkedIn já têm links; não estão pendentes.
 
 [ ] P08 - Cards e chamada Conheça a linha na Home (parcialmente concluído).
-    Activewear e Athleisure já navegam para /products/activewear/ e
-    /products/athleisure/; suas descrições ficam visíveis em dispositivos de
-    toque. Underwear, Casual e Beachwear ainda são botões para abrir detalhes,
+    Activewear, Athleisure e Underwear já navegam para suas rotas em /products/;
+    suas descrições ficam visíveis em dispositivos de toque.
+    Casual e Beachwear ainda são botões para abrir detalhes,
     sem navegação. Conectar cada destino conforme
     a página correspondente for implementada. Preservar o acesso à descrição
     por toque ao converter os cards para navegação.
@@ -71,7 +71,8 @@ registrando a decisão tomada. O README contém os frames e o histórico técnic
 [ ] P11 - Athleisure, Underwear, Casual e Beachwear.
     Parcialmente concluído: Athleisure implementada em /products/athleisure/,
     com card da Home conectado e adaptações responsivas registradas no README.
-    Restam Underwear, Casual e Beachwear. Reutilizar a base compartilhada,
+    Underwear também implementada em /products/underwear/, com card conectado.
+    Restam Casual e Beachwear. Reutilizar a base compartilhada,
     respeitando as diferenças de cada linha. Definir as rotas e demais acessos.
     Conferir destinos de novos botões durante a leitura dos frames; ainda não
     existe um levantamento completo de links internos dessas páginas futuras.
@@ -83,7 +84,7 @@ registrando a decisão tomada. O README contém os frames e o histórico técnic
     na implementação, registrando as escolhas. Não pressupor aprovação mobile
     apenas porque o desktop corresponde ao Figma.
 
-[ ] P17 - Chamadas visuais de Activewear e Athleisure sem destino confirmado.
+[ ] P17 - Chamadas visuais de Activewear, Athleisure e Underwear sem destino confirmado.
     Conhecer estampas: definir se abre catálogo, PDF, página ou atendimento.
     Falar com um especialista: confirmar canal e contato específico.
     O protótipo só define hover, sem destino de clique nesses dois botões.

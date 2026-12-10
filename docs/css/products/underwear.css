@@ -1,0 +1,36 @@
+.line-underwear { --line-hero-image: url("../../images/products/underwear/image1.jpg"); --line-contact-image: url("../../images/products/underwear/frame147.jpg"); }
+.line-underwear .line-hero-photo { background-position: center 25%; }
+.line-underwear .line-contact { background-size: auto, 100% 100%; }
+.line-underwear .line-print-intro .line-divider { margin-bottom: 24px; }
+.line-underwear .line-print-intro > p { margin-top: 24px; }
+.line-underwear .line-print-intro .line-cta { margin-top: 48px; }
+.line-underwear .fiber-card h3, .line-underwear .weight-card h3 { font-size: 18px; line-height: 32px; font-weight: 600; }
+.line-underwear .fiber-card:nth-child(1) .line-card-photo > img { width: 103.42%; height: 294.739px; left: -1.58%; top: 0.0px; }
+.line-underwear .fiber-card:nth-child(2) .line-card-photo > img { width: 108.16%; height: 308.246px; left: -3.55%; top: 0.0px; }
+.line-underwear .fiber-card:nth-child(3) .line-card-photo > img { width: 105.26%; height: 299.981px; left: -2.63%; top: 0.0px; }
+.line-underwear .weight-card-0 .weight-photo > img { width: 101.88%; height: 517.018px; left: -0.95%; top: -32.173px; }
+.line-underwear .weight-card-1 .weight-photo > img { width: 102.54%; height: 520.397px; left: 0.18%; top: -24.077px; }
+.line-underwear .weight-card-2 .weight-photo > img { width: 101.48%; height: 514.976px; left: -0.06%; top: -33.651px; }
+.line-underwear .application-card-0 .application-photo > img { width: 100%; height: 361.618px; left: 0; top: -13.019px; }
+.line-underwear .application-card-1 .application-photo > img { width: 100%; height: 361.618px; left: 0; top: 0.0px; }
+.line-underwear .application-card-2 .application-photo > img { width: 100%; height: 361.618px; left: 0; top: 0.0px; }
+.line-underwear .application-card-3 .application-photo > img { width: 100%; height: 361.618px; left: 0; top: 0.0px; }
+.line-underwear .swatch-f1e7dd { background: #f1e7dd; }
+.line-underwear .swatch-d2c0b5 { background: #d2c0b5; }
+.line-underwear .swatch-a0918a { background: #a0918a; }
+.line-underwear .swatch-6c564d { background: #6c564d; }
+.line-underwear .swatch-171717 { background: #171717; }
+.line-underwear .swatch-d59c9e { background: #d59c9e; }
+.line-underwear .swatch-a56669 { background: #a56669; }
+.line-underwear .swatch-a66669 { background: #a66669; }
+.line-underwear .swatch-915457 { background: #915457; }
+.line-underwear .swatch-8c5759 { background: #8c5759; }
+.line-underwear .swatch-430c15 { background: #430c15; }
+.line-underwear .swatch-1f2b3d { background: #1f2b3d; }
+.line-underwear .swatch-353620 { background: #353620; }
+.line-underwear .swatch-4f2516 { background: #4f2516; }
+.line-underwear .swatch-432c53 { background: #432c53; }
+@media (max-width: 760px) {
+ .line-underwear .line-hero-photo { background-image: linear-gradient(90deg, #0009, #0006), var(--line-hero-image); background-position: 65% center; }
+ .line-underwear .line-print-intro .line-cta { margin-top: 24px; }
+}
