@@ -22,6 +22,7 @@
 
     <link rel="stylesheet" href="css/main/hero.css">
     <link rel="stylesheet" href="css/main/products.css">
+    <link rel="stylesheet" href="css/main/home-lines.css">
     <link rel="stylesheet" href="css/main/platform.css">
     <link rel="stylesheet" href="css/main/representatives.css">
     <link rel="stylesheet" href="css/main/work-with.css">
@@ -122,32 +123,63 @@
         </div>
     </section>
 
-    <section class="products" id="products">
+    <section class="products home-lines" id="products" aria-labelledby="home-lines-title">
       <div class="products-grid container">
-          <h2 class="animate-left" style="color: #842B26;">Nossas linhas</h2>
+          <h2 id="home-lines-title">Nossas linhas</h2>
+          <p class="home-lines-intro">Bases desenvolvidas para diferentes mercados, necessidades e possibilidades de criação.</p>
 
           <div class="products-carousel" data-products-carousel role="region" aria-label="Carrossel Nossas linhas">
             <div class="products-container" data-products-track>
 
-              <button class="product-item animate-left" type="button" aria-expanded="false">
-                  <h4>ACTIVEWEAR</h4>
-                  <p>Performance, elasticidade, flexibilidade e conforto para peças que acompanham o corpo em movimento.</p>
+              <button class="product-item" type="button" aria-expanded="false" aria-controls="activewear-details">
+                  <span class="product-content">
+                    <span class="product-title">Activewear</span>
+                    <img class="product-divider" src="images/linhas/figma/divider.svg" alt="" width="34" height="2">
+                    <span class="product-details" id="activewear-details">
+                      <span class="product-description">Performance, elasticidade, flexibilidade e conforto para peças que acompanham o corpo em movimento.</span>
+                      <span class="product-cta">Conheça a linha<img src="images/linhas/figma/arrow.svg" alt="" width="19.45" height="13.5941"></span>
+                    </span>
+                  </span>
               </button>
-              <button class="product-item animate-left" type="button" aria-expanded="false">
-                  <h4>ATHLEISURE</h4>
-                  <p>Versatilidade e estilo para transitar entre o treino e o dia a dia.</p>
+              <button class="product-item" type="button" aria-expanded="false" aria-controls="athleisure-details">
+                  <span class="product-content">
+                    <span class="product-title">Athleisure</span>
+                    <img class="product-divider" src="images/linhas/figma/divider.svg" alt="" width="34" height="2">
+                    <span class="product-details" id="athleisure-details">
+                      <span class="product-description">Versatilidade e estilo para transitar entre o treino e o dia a dia.</span>
+                      <span class="product-cta">Conheça a linha<img src="images/linhas/figma/arrow.svg" alt="" width="19.45" height="13.5941"></span>
+                    </span>
+                  </span>
               </button>
-              <button class="product-item animate-left" type="button" aria-expanded="false">
-                  <h4>UNDERWEAR</h4>
-                  <p>Leveza, delicadeza e conforto em contato com a pele.</p>
+              <button class="product-item" type="button" aria-expanded="false" aria-controls="underwear-details">
+                  <span class="product-content">
+                    <span class="product-title">Underwear</span>
+                    <img class="product-divider" src="images/linhas/figma/divider.svg" alt="" width="34" height="2">
+                    <span class="product-details" id="underwear-details">
+                      <span class="product-description">Leveza, delicadeza e conforto em contato com a pele.</span>
+                      <span class="product-cta">Conheça a linha<img src="images/linhas/figma/arrow.svg" alt="" width="19.45" height="13.5941"></span>
+                    </span>
+                  </span>
               </button>
-              <button class="product-item animate-left" type="button" aria-expanded="false">
-                  <h4>CASUAL</h4>
-                  <p>Conforto, caimento e liberdade criativa para o dia a dia.</p>
+              <button class="product-item" type="button" aria-expanded="false" aria-controls="casual-details">
+                  <span class="product-content">
+                    <span class="product-title">Casual</span>
+                    <img class="product-divider" src="images/linhas/figma/divider.svg" alt="" width="34" height="2">
+                    <span class="product-details" id="casual-details">
+                      <span class="product-description">Conforto, caimento e liberdade criativa para o dia a dia.</span>
+                      <span class="product-cta">Conheça a linha<img src="images/linhas/figma/arrow.svg" alt="" width="19.45" height="13.5941"></span>
+                    </span>
+                  </span>
               </button>
-              <button class="product-item animate-left" type="button" aria-expanded="false">
-                  <h4>BEACHWEAR</h4>
-                  <p>Tecnologia, secagem rápida e toque suave para seus momentos de praia e resort.</p>
+              <button class="product-item" type="button" aria-expanded="false" aria-controls="beachwear-details">
+                  <span class="product-content">
+                    <span class="product-title">Beachwear</span>
+                    <img class="product-divider" src="images/linhas/figma/divider.svg" alt="" width="34" height="2">
+                    <span class="product-details" id="beachwear-details">
+                      <span class="product-description">Tecnologia, secagem rápida e toque suave para seus momentos de praia e resort.</span>
+                      <span class="product-cta">Conheça a linha<img src="images/linhas/figma/arrow.svg" alt="" width="19.45" height="13.5941"></span>
+                    </span>
+                  </span>
               </button>
             </div>
 

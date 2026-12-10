@@ -1,1 +1,137 @@
-# jangadeiro
+# Jangadeiro Têxtil
+
+Site institucional em HTML, CSS e JavaScript puro, com um endpoint PHP para o formulário Trabalhe conosco. Não há etapa de build, `package.json` ou suíte de testes no repositório atual.
+
+As convenções para desenvolvimento com IA estão em [AGENTS.md](AGENTS.md). O design aprovado orienta a aparência; os padrões existentes podem evoluir para atendê-lo.
+
+## Executar localmente
+
+Na raiz do repositório, com PHP instalado:
+
+```powershell
+php -S localhost:8000 -t docs
+```
+
+Abra <http://localhost:8000/>. Encerre o servidor com `Ctrl+C`.
+
+Para uma prévia apenas dos arquivos estáticos, com Python instalado:
+
+```powershell
+python -m http.server 8000 --directory docs
+```
+
+A prévia com Python não executa o formulário PHP. PHP CLI 8.2.12 está disponível no ambiente inspecionado; isso não define a versão mínima suportada. Os servidores locais não foram iniciados nesta etapa de documentação.
+
+Fontes do Google, ícones Font Awesome e Turnstile dependem de serviços externos. O envio real depende também de configuração SMTP, conectividade e autorização do domínio no Turnstile.
+
+## Estrutura
+
+| Caminho | Responsabilidade |
+| --- | --- |
+| `docs/index.html` | Home atual |
+| `docs/products/index.html` | Página atual de Produtos / Inspirar com moda |
+| `docs/sustainability/index.html` | Sustentabilidade |
+| `docs/responsibility/index.html` | Responsabilidade |
+| `docs/css/style.css`, `reset.css` | Estilos de base |
+| `docs/css/header.css`, `footer.css`, `components/` | Estilos compartilhados |
+| `docs/css/main/`, `products/`, `sustainability/`, `responsibility/` | Estilos por página ou seção |
+| `docs/main.js` | Cabeçalho, carrossel de linhas e formulário |
+| `docs/script.js` | Animações de entrada com IntersectionObserver |
+| `docs/smooth-scroll.js` | Navegação por âncoras, inclusive entre páginas |
+| `docs/representatives.js` | Contatos e interação do mapa |
+| `docs/images/`, `videos/`, `pdfs/` | Assets públicos existentes |
+| `docs/enviar.php` | Validação do formulário, Turnstile, PDF e email |
+| `libs/PHPMailer/src/` | Biblioteca usada pelo endpoint PHP |
+
+`docs/` é a raiz pública do site. O ambiente de produção e o processo de publicação ainda não estão documentados.
+
+## Formulário
+
+O endpoint lê `.env` na raiz do repositório e carrega PHPMailer de `libs/`. O `.env` é ignorado pelo Git; não inclua credenciais na documentação ou em arquivos públicos.
+
+Use `.env-example` como relação inicial de variáveis, conferindo os valores reais do projeto: o exemplo e alguns valores padrão ainda contêm nomes de outro projeto. O endpoint aceita também `FROM_EMAIL`, `SUCCESS_REDIRECT` e `ERROR_REDIRECT`. Não sobrescreva um `.env` existente.
+
+O fluxo inclui validação no servidor, Turnstile, proteção por campo oculto e anexo PDF opcional de até 5 MB. As mudanças visuais devem preservar esse contrato. Validação do envio real é uma tarefa específica; não dispare emails como parte de uma simples revisão de layout.
+
+## Mapa atual e referências do Figma
+
+Último levantamento: 10/12/2026. Arquivo: [Jangadeiro no Figma](https://www.figma.com/design/g38Hue6OGg1N1CjtL0iol5/Jangadeiro).
+
+Os frames abaixo foram localizados por metadados. A presença de um frame não confirma aprovação final pelo cliente. As rotas das páginas novas ainda não foram definidas.
+
+| Página | Implementação atual | Frame |
+| --- | --- | --- |
+| Home | Existe em `/`; requer comparação com a nova organização | [557:532](https://www.figma.com/design/g38Hue6OGg1N1CjtL0iol5/Jangadeiro?node-id=557-532) |
+| Quem somos | Não há página própria; menu aponta para `/#origin` | [1513:1291](https://www.figma.com/design/g38Hue6OGg1N1CjtL0iol5/Jangadeiro?node-id=1513-1291) |
+| Produtos / Inspirar com moda | Existe em `/products/`; destino pendente | Equivalente direto não localizado entre os frames principais de `site` |
+| Sustentabilidade | Existe em `/sustainability/`; revisão detalhada pendente | [557:468](https://www.figma.com/design/g38Hue6OGg1N1CjtL0iol5/Jangadeiro?node-id=557-468) |
+| Responsabilidade | Existe em `/responsibility/`; revisão detalhada pendente | [1701:2538](https://www.figma.com/design/g38Hue6OGg1N1CjtL0iol5/Jangadeiro?node-id=1701-2538) |
+| Atendimento | Sem página local; menu atual leva ao Linktree | [1705:3683](https://www.figma.com/design/g38Hue6OGg1N1CjtL0iol5/Jangadeiro?node-id=1705-3683) |
+| Activewear | Não implementada; candidata a primeira página de referência | [1668:3801](https://www.figma.com/design/g38Hue6OGg1N1CjtL0iol5/Jangadeiro?node-id=1668-3801) |
+| Athleisure | Não implementada | [1674:639](https://www.figma.com/design/g38Hue6OGg1N1CjtL0iol5/Jangadeiro?node-id=1674-639) |
+| Underwear | Não implementada | [1662:3343](https://www.figma.com/design/g38Hue6OGg1N1CjtL0iol5/Jangadeiro?node-id=1662-3343) |
+| Casual | Não implementada | [1670:4229](https://www.figma.com/design/g38Hue6OGg1N1CjtL0iol5/Jangadeiro?node-id=1670-4229) |
+| Beachwear | Não implementada | [1570:1801](https://www.figma.com/design/g38Hue6OGg1N1CjtL0iol5/Jangadeiro?node-id=1570-1801) |
+
+No levantamento inicial, nenhuma página havia sido validada no navegador ou aprovada visualmente. Os estados acima descrevem a presença de código e o levantamento estrutural; o progresso posterior está registrado abaixo.
+
+## Evidências e limites do levantamento
+
+- A página `site` do Figma (`557:391`) contém os dez frames de páginas listados, além de elementos auxiliares. Há também páginas chamadas `componentes` e `tipografia`, cujo conteúdo não foi consultado.
+- As cinco linhas de produto têm referência desktop de 1440 px e alturas próximas, entre 4615 e 4643 px. Compartilham a sequência: banner, fibras, gramaturas, aplicações, Tecnologias Flex, estamparia/cores, faixa final e rodapé. Há pequenas diferenças de dimensões; não suponha conteúdo idêntico.
+- A home apresenta uma organização com banner, bloco institucional, linhas, representantes, faixa de benefícios, trabalhe conosco e rodapé. O código ainda mantém blocos extensos de Origem e Plataforma. A correspondência final do conteúdo exige revisão.
+- O rodapé observado no Figma distribui perfis de atendimento e redes de forma diferente do HTML atual.
+- Algumas instâncias vieram em branco nas capturas de Home, Quem somos e Sustentabilidade, apesar de constarem nos metadados. Não interprete isso como instrução para remover conteúdo, formulário ou texto.
+- Não foram obtidas especificações detalhadas de cores, fontes, assets e interações de todos os blocos. Não houve chamada a `get_design_context` no levantamento inicial; a seção Nossas linhas foi consultada posteriormente.
+- O usuário confirmou que Nossas linhas não tem versão responsiva no Figma; a adaptação fica por conta do desenvolvimento. Referências mobile das demais páginas e aprovação final de todos os frames ainda não foram confirmadas.
+- O levantamento anterior usou uma abertura de sessão, duas consultas de metadados e três capturas. Nenhuma nova consulta ao Figma foi feita para escrever esta documentação. Esses números não representam o saldo da conta.
+
+## Decisões pendentes
+
+| Definição | Quando resolver |
+| --- | --- |
+| Quais frames representam a versão final aprovada | Antes de implementar a página correspondente |
+| Manter, substituir ou reorganizar a página atual `/products/`; destino do item Portfólio | Antes de alterar a navegação pública |
+| Rotas das páginas novas e relação entre Portfólio e as cinco linhas | Ao iniciar a base de produtos, antes de conectar os links |
+| Escopo de Quem somos e Atendimento como páginas próprias | Antes de alterar home e menu |
+| Existência de layout mobile e comportamento esperado das interações | Na primeira página de referência; registrar adaptações quando necessário |
+| Rodapé definitivo: há uma versão auxiliar fora dos frames de página | Antes de propagar a mudança para o site |
+| Ambiente de publicação e configuração de envio | Antes de validar integração ou publicar |
+
+Essas definições não impedem a preparação técnica. Evite remover páginas ou conteúdo existente com base apenas no levantamento.
+
+## Ordem de implementação proposta
+
+1. Confirmar a referência Activewear e as definições necessárias à sua rota; consultar detalhes do frame apenas quando a implementação for autorizada.
+2. Implementar Activewear completa em desktop e mobile, estabelecendo estilos e comportamentos compartilhados entre produtos. Definir nessa tarefa como compartilhar estrutura e conteúdo sem acrescentar complexidade desnecessária.
+3. Validar a primeira página visualmente antes de replicar a base. Separar validação técnica de aprovação pelo cliente.
+4. Implementar Athleisure, Underwear, Casual e Beachwear, conferindo os conteúdos e variações específicos.
+5. Atualizar navegação, cabeçalho e rodapé conforme o mapa decidido. Priorizar mudanças compartilhadas necessárias aos produtos durante a primeira implementação.
+6. Atualizar Home e Quem somos, preservando o conteúdo existente até resolver seu destino; revisar Sustentabilidade, Responsabilidade e Atendimento em tarefas próprias.
+7. Conferir o conjunto de páginas e a integração do formulário no ambiente adequado antes da publicação.
+
+A ordem é uma proposta de trabalho, não aprovação automática das decisões pendentes. O usuário priorizou ajustes pontuais na Home antes das páginas de produtos; Activewear continua como candidata a referência quando esse trabalho começar.
+
+## Progresso: Nossas linhas na Home
+
+- Escopo autorizado: aproximar apenas essa seção do Figma. Nossa Origem e Nossa Plataforma permanecem; sua possível remoção depende de decisão futura do cliente.
+- Referências consultadas: [seção `1550:1030`](https://www.figma.com/design/g38Hue6OGg1N1CjtL0iol5/Jangadeiro?node-id=1550-1030) e [componente Activewear `1553:1094`](https://www.figma.com/design/g38Hue6OGg1N1CjtL0iol5/Jangadeiro?node-id=1553-1094). Os demais cards retornados na consulta da seção serviram de comparação para os títulos sem quebra.
+- O usuário confirmou que áreas brancas nas capturas anteriores contêm animações visíveis no modo Present. Não remover conteúdo com base nessas capturas.
+- Implementado: título e subtítulo, tipografia Inter, cards de 580 px na referência desktop, gradiente, títulos em uma linha, enquadramento de imagem e revelação de descrição, divisor e chamada. A quebra indevida de Activewear no componente original foi corrigida conforme solicitação.
+- Protótipo consultado: entrada com Smart Animate/ease-in em 300 ms e saída ease-out em 300 ms. A implementação usa transições CSS; não depende de um vídeo do Present.
+- Os cinco PNGs existentes foram confirmados como idênticos aos assets retornados pelo Figma (SHA-256). Apenas os SVGs de divisor e seta foram adicionados em `docs/images/linhas/figma/`, sem URLs temporárias em runtime.
+- Estilos limitados a `.home-lines`, em `docs/css/main/home-lines.css`. A seção na página atual de Produtos mantém o markup e os estilos anteriores. O JavaScript compartilhado distingue os cards da Home.
+- Adaptação sem frame mobile: cinco cards acima de 1200 px, carrossel de três até 1200 px, dois até 860 px e um até 580 px. Controles de 48 px fora das fotos; descrições maiores até 860 px. Toque e Enter/Espaço alternam detalhes; Escape e saída do foco fecham; animações e rolagem respeitam redução de movimento.
+- Os cards continuam como botões de detalhes enquanto as páginas e suas rotas não existem. A chamada visual Conheça a linha ainda não navega; converter para navegação quando os destinos estiverem implementados, preservando o acesso aos detalhes por toque.
+- Verificado em Chrome headless: geometria e títulos sem transbordamento em 1440, 1280, 1201, 1200, 1024, 861, 860, 768, 581, 580, 550, 450, 390 e 320 px; detalhes de Activewear dentro do card; hover/saída, Enter/Espaço/Escape, toque para abrir/fechar, deslizar sem abrir detalhes acidentalmente, avanço até o último card com bloqueio da seta no final e redução de movimento. Capturas desktop e mobile foram inspecionadas. SVGs locais carregados com suas dimensões originais; fonte Inter carregada. Sintaxe de `main.js`, referências locais e whitespace do diff conferidos. O corpo da Home fora dessa seção foi comparado com a versão anterior e preservado.
+- Limites: não houve teste de envio de email, aprovação do cliente ou validação em Safari/Firefox. Detectou-se largura excedente no documento a 861 px que permanece mesmo ocultando Nossas linhas; não foi corrigida por estar fora do escopo da seção.
+- Consultas desta implementação: duas leituras de contexto de design e duas de interações, além da abertura de sessão e leitura das instruções do MCP. Não representam saldo disponível da conta.
+
+## Rotina de validação sugerida
+
+- Comparar com o Figma na largura da referência desktop; para produtos, 1440 px.
+- Conferir uma largura intermediária, por exemplo 1024 px, e mobile em 390 px, com uma checagem adicional em 320 px para transbordamentos. São larguras de verificação propostas, não frames mobile confirmados.
+- Conferir recortes das imagens, quebras de texto, tipografia, espaçamentos e rolagem horizontal. Verificar também perto dos breakpoints afetados: o código atual usa 1200/860 px em vários blocos e 1050 px no menu, entre outros.
+- Verificar links entre páginas, âncoras, menu mobile, teclado/foco e estados de toque/hover. Testar carrossel e mapa quando afetados.
+- Alterações globais exigem conferir as quatro páginas existentes e as novas páginas que as utilizarem.
+- Registrar separadamente: implementação concluída, larguras e interações verificadas, limitações e aprovação visual do cliente. Não marcar uma etapa como verificada apenas porque o código foi escrito.

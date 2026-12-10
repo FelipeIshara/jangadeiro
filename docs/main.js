@@ -35,9 +35,10 @@ productCarousels.forEach(carousel => {
 
     if (!track || !previousButton || !nextButton || !cards.length) return;
 
+    const isHomeLines = Boolean(carousel.closest('.home-lines'));
     const carouselQuery = window.matchMedia('(max-width: 1200px)');
     const mobileQuery = window.matchMedia('(max-width: 860px)');
-    const singleCardQuery = window.matchMedia('(max-width: 550px)');
+    const singleCardQuery = window.matchMedia(isHomeLines ? '(max-width: 580px)' : '(max-width: 550px)');
     const touchQuery = window.matchMedia('(hover: none), (pointer: coarse)');
     let pointerStartX = 0;
     let pointerStartY = 0;
@@ -77,7 +78,7 @@ productCarousels.forEach(carousel => {
     const scrollPage = direction => {
         track.scrollBy({
             left: direction * getPageDistance(),
-            behavior: 'smooth'
+            behavior: isHomeLines && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
         });
     };
 
@@ -109,6 +110,36 @@ productCarousels.forEach(carousel => {
     }, { passive: true });
 
     cards.forEach(card => {
+        if (isHomeLines) {
+            const setDetailsVisible = visible => {
+                if (visible) closeCardDetails(card);
+                card.classList.toggle('is-details-visible', visible);
+                card.setAttribute('aria-expanded', String(visible));
+            };
+
+            card.addEventListener('pointerenter', event => {
+                if (event.pointerType === 'mouse' && !touchQuery.matches) setDetailsVisible(true);
+            });
+            card.addEventListener('pointerleave', event => {
+                if (event.pointerType === 'mouse') setDetailsVisible(false);
+            });
+            card.addEventListener('blur', () => setDetailsVisible(false));
+            card.addEventListener('keydown', event => {
+                if (event.key === 'Escape') setDetailsVisible(false);
+            });
+            card.addEventListener('click', event => {
+                if (pointerMoved && event.detail !== 0) {
+                    event.preventDefault();
+                    return;
+                }
+                // These remain disclosure buttons until the product routes exist.
+                if (touchQuery.matches || event.detail === 0) {
+                    setDetailsVisible(!card.classList.contains('is-details-visible'));
+                }
+            });
+            return;
+        }
+
         card.addEventListener('click', event => {
             if (pointerMoved) {
                 event.preventDefault();
