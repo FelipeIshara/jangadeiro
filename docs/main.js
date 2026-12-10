@@ -50,7 +50,7 @@ productCarousels.forEach(carousel => {
             if (card === except) return;
 
             card.classList.remove('is-details-visible');
-            card.setAttribute('aria-expanded', 'false');
+            if (card.matches('button')) card.setAttribute('aria-expanded', 'false');
         });
     };
 
@@ -114,7 +114,7 @@ productCarousels.forEach(carousel => {
             const setDetailsVisible = visible => {
                 if (visible) closeCardDetails(card);
                 card.classList.toggle('is-details-visible', visible);
-                card.setAttribute('aria-expanded', String(visible));
+                if (card.matches('button')) card.setAttribute('aria-expanded', String(visible));
             };
 
             card.addEventListener('pointerenter', event => {
@@ -132,7 +132,8 @@ productCarousels.forEach(carousel => {
                     event.preventDefault();
                     return;
                 }
-                // These remain disclosure buttons until the product routes exist.
+                if (card.matches('a[href]')) return;
+                // The remaining cards are disclosure buttons until their routes exist.
                 if (touchQuery.matches || event.detail === 0) {
                     setDetailsVisible(!card.classList.contains('is-details-visible'));
                 }

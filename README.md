@@ -4,6 +4,8 @@ Site institucional em HTML, CSS e JavaScript puro, com um endpoint PHP para o fo
 
 As convenções para desenvolvimento com IA estão em [AGENTS.md](AGENTS.md). O design aprovado orienta a aparência; os padrões existentes podem evoluir para atendê-lo.
 
+O registro consolidado de decisões do cliente, links apenas visuais e trabalhos deixados para depois está em [PENDENCIAS.txt](PENDENCIAS.txt). Atualize os estados nesse arquivo conforme os itens forem resolvidos; as seções abaixo detalham as referências e o histórico.
+
 ## Executar localmente
 
 Na raiz do repositório, com PHP instalado:
@@ -30,6 +32,8 @@ Fontes do Google, ícones Font Awesome e Turnstile dependem de serviços externo
 | --- | --- |
 | `docs/index.html` | Home atual |
 | `docs/products/index.html` | Página atual de Produtos / Inspirar com moda |
+| `docs/products/activewear/`, `docs/products/athleisure/` | Linhas de produto implementadas |
+| `docs/css/products/product-line.css`, `docs/product-line.js` | Layouts e interações compartilhados das linhas |
 | `docs/sustainability/index.html` | Sustentabilidade |
 | `docs/responsibility/index.html` | Responsabilidade |
 | `docs/css/style.css`, `reset.css` | Estilos de base |
@@ -57,7 +61,7 @@ O fluxo inclui validação no servidor, Turnstile, proteção por campo oculto e
 
 Último levantamento: 10/12/2026. Arquivo: [Jangadeiro no Figma](https://www.figma.com/design/g38Hue6OGg1N1CjtL0iol5/Jangadeiro).
 
-Os frames abaixo foram localizados por metadados. A presença de um frame não confirma aprovação final pelo cliente. As rotas das páginas novas ainda não foram definidas.
+Os frames abaixo foram localizados por metadados. A presença de um frame não confirma aprovação final pelo cliente. As rotas das linhas implementadas constam na tabela; as demais continuam pendentes.
 
 | Página | Implementação atual | Frame |
 | --- | --- | --- |
@@ -67,8 +71,8 @@ Os frames abaixo foram localizados por metadados. A presença de um frame não c
 | Sustentabilidade | Existe em `/sustainability/`; revisão detalhada pendente | [557:468](https://www.figma.com/design/g38Hue6OGg1N1CjtL0iol5/Jangadeiro?node-id=557-468) |
 | Responsabilidade | Existe em `/responsibility/`; revisão detalhada pendente | [1701:2538](https://www.figma.com/design/g38Hue6OGg1N1CjtL0iol5/Jangadeiro?node-id=1701-2538) |
 | Atendimento | Sem página local; menu atual leva ao Linktree | [1705:3683](https://www.figma.com/design/g38Hue6OGg1N1CjtL0iol5/Jangadeiro?node-id=1705-3683) |
-| Activewear | Não implementada; candidata a primeira página de referência | [1668:3801](https://www.figma.com/design/g38Hue6OGg1N1CjtL0iol5/Jangadeiro?node-id=1668-3801) |
-| Athleisure | Não implementada | [1674:639](https://www.figma.com/design/g38Hue6OGg1N1CjtL0iol5/Jangadeiro?node-id=1674-639) |
+| Activewear | Implementada em `/products/activewear/`, com acesso pelo card da Home | [1668:3801](https://www.figma.com/design/g38Hue6OGg1N1CjtL0iol5/Jangadeiro?node-id=1668-3801) |
+| Athleisure | Implementada em `/products/athleisure/`, com acesso pelo card da Home | [1674:639](https://www.figma.com/design/g38Hue6OGg1N1CjtL0iol5/Jangadeiro?node-id=1674-639) |
 | Underwear | Não implementada | [1662:3343](https://www.figma.com/design/g38Hue6OGg1N1CjtL0iol5/Jangadeiro?node-id=1662-3343) |
 | Casual | Não implementada | [1670:4229](https://www.figma.com/design/g38Hue6OGg1N1CjtL0iol5/Jangadeiro?node-id=1670-4229) |
 | Beachwear | Não implementada | [1570:1801](https://www.figma.com/design/g38Hue6OGg1N1CjtL0iol5/Jangadeiro?node-id=1570-1801) |
@@ -139,6 +143,31 @@ A ordem é uma proposta de trabalho, não aprovação automática das decisões 
 - Mapa: removido o retângulo nativo de foco após clique/toque; a indicação por teclado permanece como contorno branco acompanhando o formato do estado. O clique continua abrindo o contato do representante.
 - Validação realizada em Chrome headless: faixa e rodapé da Home em 1440, 1024 e 390 px; rodapé das quatro páginas nessas mesmas larguras; checagens adicionais de transbordamento dos componentes em 1251, 861, 601 e 320 px. Inspecionadas capturas desktop/mobile, carregamento e geometria dos assets. O rodapé desktop tem 292 px de altura como a referência. Conferidos clique real no mapa, abertura do contato, ausência de outline retangular e foco visível por teclado. Links, âncoras e assets locais das quatro páginas foram verificados; `git diff --check` passou.
 - Limites: não foram testados envios de formulário, destinos externos ou outros navegadores. A faixa é informativa; os estados de hover dos componentes no protótipo não acrescentam ações de navegação nesta implementação.
+
+## Progresso: Activewear
+
+- Página em `docs/products/activewear/index.html`, com cabeçalho existente e novo rodapé; caminhos ajustados para dois níveis de diretório. Quem somos ainda leva à Home e Atendimento ao Linktree, conforme as decisões pendentes.
+- Estrutura compartilhada: `docs/css/products/product-line.css` e `docs/product-line.js`. Assets, recortes e cartelas específicos ficam em `docs/images/products/activewear/` e `docs/css/products/activewear.css`. As próximas linhas podem reutilizar os componentes sem reutilizar automaticamente os conteúdos.
+- Implementados banner, fibras, gramaturas, aplicações, nove tecnologias, estamparia, cartelas e chamada final. Textos essenciais do banner aparecem no carregamento, sem exigir hover. Corrigidas grafias evidentes do frame (conforto e equilíbrio).
+- Três detalhes de gramatura e nove explicações de tecnologia usam `details/summary`, com hover, ativação por toque/teclado e fechamento por Escape. Textos completos consultados nos estados do protótipo. Em telas menores, os cards reorganizam-se em colunas; tipografia e conteúdo não dependem exclusivamente de hover. A animação do banner respeita redução de movimento.
+- O card Activewear da Home agora é um link real. Em dispositivos de toque, sua descrição fica visível e o primeiro toque navega; os outros cards continuam abrindo detalhes. As seções Nossa Origem e Nossa Plataforma permanecem.
+- Sem destino confirmado: Conhecer estampas e Falar com um especialista. São chamadas visuais sem link inventado. O PDF de estamparia e os contatos regionais existentes não foram presumidos como destinos desses botões. Ver P17 em PENDENCIAS.txt, além dos três perfis pendentes do rodapé.
+- Validação em Chrome: página em 1440, 1024, 390 e 320 px, sem rolagem horizontal e com imagens carregadas; capturas desktop e mobile inspecionadas. Conferidos os 12 componentes de detalhes, Enter/Escape, alternância de tecnologias e link Activewear da Home. Sintaxe dos scripts, assets, referências locais e caminhos internos conferidos. Não inclui aprovação do cliente, Safari/Firefox ou envio de formulários.
+- Consulta ao Figma: um contexto completo, uma leitura de interações e doze contextos pontuais (três gramaturas e nove estados de tecnologia); nenhuma alteração no design. As ampliações foram comunicadas antes das consultas.
+- Ajustes posteriores: removido o filtro que uniformizava indevidamente as cores dos ícones de fibras; SVGs originais preservados sobre o círculo vermelho. No mobile, tecnologias fechadas reservam 220 px em vez de 330 px; os detalhes abertos entram no fluxo e expandem a linha sem sobrepor os próximos itens. Conferidos no Chrome em 1440, 390 e 320 px, com capturas inspecionadas e abertura/fechamento dos nove detalhes mobile sem transbordamento.
+- Hero: estado final `1725:1009` consultado para a animação. Títulos entram pela esquerda, divisor pela direita e descrição de baixo, com transição de aproximadamente 2,08 s e abertura do enquadramento da imagem. O gatilho foi adaptado do hover do protótipo para a primeira entrada na área visível, inclusive no carregamento; não repete a cada scroll. Conteúdo permanece visível sem JavaScript e com redução de movimento. Verificados no Chrome em 1440 e 390 px o estado intermediário e final, o disparo automático, a ausência de repetição ao retornar pelo scroll, redução de movimento e fallback com o script indisponível.
+
+## Progresso: Athleisure
+
+- Página completa em `docs/products/athleisure/index.html`, com cabeçalho e rodapé reutilizados e caminhos relativos ajustados. O card Athleisure da Home agora navega para `/products/athleisure/`; sua descrição permanece visível em dispositivos de toque.
+- Reutiliza `product-line.css` e `product-line.js`. Conteúdo, imagens, recortes, tipografia das fibras e cartela ficam separados em `athleisure.css` e `images/products/athleisure/`. Assets idênticos aos de Activewear foram reutilizados sem duplicação; os SVGs originais foram preservados.
+- Fotos exportadas do Figma foram convertidas para JPEG com qualidade 92, preservando a proporção e limitando a largura a 1920 px no hero, 1200 px nos cards e 512 px nas estampas. O conjunto passou de aproximadamente 95,5 MB para 4,8 MB; imagens fora da primeira tela usam carregamento adiado. Os arquivos temporários do MCP não são usados em runtime.
+- Implementados hero com entrada automática, três fibras, três gramaturas com detalhes, seis aplicações, nove tecnologias, seis estampas, 17 cores essenciais e chamada final. As tecnologias apontam para os mesmos estados do protótipo de Activewear e reutilizam suas explicações; as gramaturas foram consultadas separadamente. Corrigidas grafias evidentes dos textos do frame.
+- Aplicações usam um carrossel compartilhado com rolagem por toque, controles de 44 px e navegação por setas, Home e End ao focar a faixa. A composição mantém parte do próximo card visível. Os controles indicam os limites e respeitam redução de movimento.
+- Sem referência mobile confirmada: cards em coluna, tecnologias em duas colunas com detalhes expansíveis e estamparia/cores empilhadas. No mobile, o banner recebe contraste adicional e as descrições de fibras passam de 12 para 14 px para facilitar a leitura.
+- Conhecer estampas e Falar com um especialista permanecem visuais, sem destinos presumidos. P17 em `PENDENCIAS.txt` agora abrange as duas linhas. Os três perfis de rodapé sem URL confirmada também foram mantidos como pendência.
+- Validação em Chrome: 1440, 1024, 390 e 320 px, sem transbordamento horizontal ou imagens quebradas. Conferidos detalhes de gramaturas/tecnologias, Enter/Escape, acesso às seis aplicações, navegação por teclado no carrossel, menu mobile e link da Home. Capturas desktop/mobile inspecionadas; referências locais e sintaxe dos scripts conferidas. As adições compartilhadas são opcionais e a página Activewear foi conferida novamente.
+- Consulta ao Figma: um contexto completo, uma leitura de interações e quatro contextos pontuais (três gramaturas e estado final do hero), além da abertura de sessão. A ampliação foi comunicada antes das consultas; nenhum design foi alterado. Não foram testados envio de formulário, Safari/Firefox ou aprovação pelo cliente.
 
 ## Rotina de validação sugerida
 

@@ -1,0 +1,132 @@
+PENDÊNCIAS DO SITE JANGADEIRO TÊXTIL
+Atualizado em: 10/12/2026
+
+Registro do que ficou para depois. Esta lista não autoriza remover conteúdo
+ou iniciar implementações. Marcar os itens como resolvidos quando concluídos,
+registrando a decisão tomada. O README contém os frames e o histórico técnico.
+
+1. DECISÕES DE CONTEÚDO E DESIGN COM O CLIENTE
+
+[ ] P01 - Home: Nossa Origem e Nossa Plataforma.
+    As seções atuais não aparecem com a mesma composição na Home do Figma.
+    Preservá-las até confirmar se serão mantidas, removidas ou transferidas
+    para a página Quem somos. Não excluir textos e imagens antecipadamente.
+
+[ ] P02 - Quem somos e navegação institucional.
+    O Figma tem uma página própria; hoje o menu leva à seção /#origin.
+    Confirmar o escopo da página e o destino dos conteúdos da Home.
+
+[ ] P03 - Destino da página atual de Produtos / Inspirar com moda.
+    Existe em /products/, mas não foi localizado um equivalente direto entre
+    os frames principais consultados. Definir se permanece como apresentação
+    do portfólio, será reorganizada ou substituída, e para onde irá Portfólio.
+
+[ ] P04 - Atendimento.
+    Existe um frame próprio no Figma; o menu atual abre o Linktree.
+    Confirmar se haverá página local ou se o destino externo será mantido.
+
+[ ] P05 - Revisão das demais diferenças em relação ao Figma.
+    Sustentabilidade e Responsabilidade ainda precisam de comparação detalhada.
+    As partes da Home fora dos ajustes já pedidos não foram integralmente
+    reconciliadas. Áreas brancas nas capturas contêm animações; não significam
+    ausência de conteúdo. Consultar os frames somente na tarefa correspondente.
+
+[ ] P06 - Conteúdo do rodapé anterior fora da nova referência.
+    O novo rodapé segue o frame escolhido. Home, Responsabilidade, Canal de
+    denúncias, email comercial e telefones não aparecem nele como antes.
+    Confirmar onde o cliente quer manter esses acessos, especialmente o Canal
+    de denúncias. Home e Responsabilidade seguem acessíveis pelo cabeçalho;
+    os contatos de representantes continuam no mapa.
+
+2. ITENS VISUAIS SEM NAVEGAÇÃO
+
+[ ] P07 - Perfis novos de atendimento no rodapé das páginas existentes e novas.
+    Confirmar as URLs e então ativar:
+      @jangadeirotextil.fortaleza
+      @jangadeirotextiloutlet
+      @jangadeirotextil.pernambuco
+    Hoje são itens visuais com data-pending-link="true", sem href.
+    Instagram principal e LinkedIn já têm links; não estão pendentes.
+
+[ ] P08 - Cards e chamada Conheça a linha na Home (parcialmente concluído).
+    Activewear e Athleisure já navegam para /products/activewear/ e
+    /products/athleisure/; suas descrições ficam visíveis em dispositivos de
+    toque. Underwear, Casual e Beachwear ainda são botões para abrir detalhes,
+    sem navegação. Conectar cada destino conforme
+    a página correspondente for implementada. Preservar o acesso à descrição
+    por toque ao converter os cards para navegação.
+
+[ ] P09 - Cards Nossas linhas da página atual /products/.
+    Também são botões sem destino de produto. Mantêm o visual anterior, pois
+    o ajuste recente foi limitado à Home. Decidir sua atualização junto de P03.
+
+3. PÁGINAS E COMPORTAMENTOS A IMPLEMENTAR
+
+[x] P10 - Primeira página de produto: Activewear.
+    Implementada em /products/activewear/, rota definida pelo usuário.
+    Base compartilhada criada para fibras, gramaturas, aplicações, tecnologias
+    e estamparia/cores. Validação técnica registrada no README; aprovação final
+    pelo cliente continua separada da implementação.
+
+[ ] P11 - Athleisure, Underwear, Casual e Beachwear.
+    Parcialmente concluído: Athleisure implementada em /products/athleisure/,
+    com card da Home conectado e adaptações responsivas registradas no README.
+    Restam Underwear, Casual e Beachwear. Reutilizar a base compartilhada,
+    respeitando as diferenças de cada linha. Definir as rotas e demais acessos.
+    Conferir destinos de novos botões durante a leitura dos frames; ainda não
+    existe um levantamento completo de links internos dessas páginas futuras.
+
+[ ] P12 - Adaptação responsiva das páginas futuras.
+    Nossas linhas não tem frame responsivo e sua adaptação já foi feita.
+    Para as páginas futuras, conferir se há referência mobile; quando não
+    houver, definir o comportamento de toque, leitura e organização dos blocos
+    na implementação, registrando as escolhas. Não pressupor aprovação mobile
+    apenas porque o desktop corresponde ao Figma.
+
+[ ] P17 - Chamadas visuais de Activewear e Athleisure sem destino confirmado.
+    Conhecer estampas: definir se abre catálogo, PDF, página ou atendimento.
+    Falar com um especialista: confirmar canal e contato específico.
+    O protótipo só define hover, sem destino de clique nesses dois botões.
+    Não foram associados ao PDF ou WhatsApp existente por suposição.
+    Os três perfis de rodapé de P07 também permanecem visuais nessas páginas.
+    O cabeçalho reutilizado não implementa ainda o dropdown Portfólio do
+    protótipo; revisar sua navegação junto da decisão P03 e das outras linhas.
+
+4. VERIFICAÇÕES TÉCNICAS DEIXADAS PARA DEPOIS
+
+[ ] P13 - Transbordamento da Home em 861 px.
+    Detectado na validação anterior e persistia mesmo ocultando Nossas linhas.
+    Investigar o elemento responsável; não foi corrigido por estar fora do
+    escopo dos ajustes solicitados. A faixa foi conferida separadamente.
+
+[ ] P14 - Estados não destacados do mapa.
+    Mantêm âncoras SVG como #bahia sem seções correspondentes na página.
+    Apenas estados com representative-state abrem contatos. Definir se os
+    demais devem ser não interativos ou receber atendimento; revisar a
+    navegação por teclado junto dessa decisão. A borda preta já foi corrigida.
+
+[ ] P15 - Formulário antes da publicação.
+    Validar em ambiente adequado SMTP, remetente/destinatário, Turnstile,
+    sucesso/erro e anexo PDF. O envio real não foi testado nas tarefas visuais.
+    .env-example e valores padrão do PHP ainda citam Brasilway; conferir a
+    configuração correta sem sobrescrever credenciais existentes.
+    ERROR_REDIRECT aponta por padrão para index2.html, que não existe, mas
+    essa opção não é usada no fluxo atual; revisar sua necessidade ao tratar
+    as respostas do formulário, sem assumir que isso já causa uma falha.
+
+[ ] P16 - Ambiente de publicação e conferência final.
+    Documentar hospedagem, raiz pública docs/, disponibilidade de libs/ e
+    configuração do PHP. Conferir navegação completa, assets e destinos
+    externos antes da entrega. As verificações anteriores usaram Chrome;
+    Safari/Firefox e a aprovação final do cliente ainda não foram registrados.
+
+JÁ CONCLUÍDO - NÃO TRATAR COMO PENDÊNCIA
+
+- Ajuste visual e responsivo de Nossas linhas na Home; Activewear sem quebra.
+- Faixa de benefícios com os cinco ícones.
+- Alinhamento da faixa ao título/texto e correção da altura desktop de 120 px.
+- Novo rodapé nas quatro páginas, com os três destinos novos listados em P07.
+- Remoção do retângulo de foco após clique no mapa, preservando foco por teclado.
+
+Ao resolver uma pendência, atualizar este arquivo e o README quando a decisão
+afetar o mapa de páginas, as referências ou as instruções de execução.

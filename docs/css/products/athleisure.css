@@ -1,0 +1,39 @@
+.line-athleisure { --line-hero-image: url("../../images/products/athleisure/image1.jpg"); --line-contact-image: url("../../images/products/athleisure/container.jpg"); }
+.line-athleisure .fiber-card h3 { font-size: 18px; line-height: 28px; font-weight: 600; }
+.line-athleisure .fiber-card .line-card-copy > p { font-size: 12px; line-height: 20px; }
+.line-athleisure .line-hero-rule { background: #d1412c; }
+.line-athleisure .application-card .line-card-copy { min-height: 108px; }
+.line-athleisure .application-card .line-card-copy p { white-space: normal; }
+.line-athleisure .weight-card-0 .weight-photo > img { width: 101.32%; height: 514.202px; left: -1.36%; top: -0.141px; }
+.line-athleisure .weight-card-1 .weight-photo > img { width: 120.99%; height: 614.029px; left: -10.28%; top: -40.973px; }
+.line-athleisure .weight-card-2 .weight-photo > img { width: 102.19%; height: 518.566px; left: -0.87%; top: -24.781px; }
+.line-athleisure .application-card-0 .application-photo > img { width: 116.06%; height: 419.686px; left: -8.03%; top: -76.712px; }
+.line-athleisure .application-card-1 .application-photo > img { width: 110.37%; height: 399.081px; left: -5.18%; top: -53.074px; }
+.line-athleisure .application-card-2 .application-photo > img { width: 105.37%; height: 381.018px; left: -3.49%; top: -36.617px; }
+.line-athleisure .application-card-3 .application-photo > img { width: 108.23%; height: 391.365px; left: -2.26%; top: -40.363px; }
+.line-athleisure .application-card-4 .application-photo > img { width: 112.83%; height: 408.001px; left: -5.3%; top: -57.98px; }
+.line-athleisure .application-card-5 .application-photo > img { width: 100%; height: 361.617px; left: -0.11%; top: -6.512px; }
+.line-athleisure .line-color-palette { display: grid; grid-template-columns: repeat(6,40px); gap: 10px; }
+.line-athleisure .line-color-palette li { width: 40px; height: 40px; border-radius: 4px; }
+.line-athleisure .swatch-4c0610 { background: #4c0610; }
+.line-athleisure .swatch-111424 { background: #111424; }
+.line-athleisure .swatch-e5d3c1 { background: #e5d3c1; }
+.line-athleisure .swatch-e6d4c2 { background: #e6d4c2; }
+.line-athleisure .swatch-a48b7b { background: #a48b7b; }
+.line-athleisure .swatch-443628 { background: #443628; }
+.line-athleisure .swatch-7f2329 { background: #7f2329; }
+.line-athleisure .swatch-525469 { background: #525469; }
+.line-athleisure .swatch-7f5450 { background: #7f5450; }
+.line-athleisure .swatch-857869 { background: #857869; }
+.line-athleisure .swatch-9e5f2f { background: #9e5f2f; }
+.line-athleisure .swatch-95540d { background: #95540d; }
+.line-athleisure .swatch-9f795a { background: #9f795a; }
+.line-athleisure .swatch-5c4a3c { background: #5c4a3c; }
+.line-athleisure .swatch-da9363 { background: #da9363; }
+.line-athleisure .swatch-838b7d { background: #838b7d; }
+.line-athleisure .swatch-e7e4e3 { background: #e7e4e3; }
+@media (max-width: 760px) {
+ .line-athleisure .line-hero-photo { background-image: linear-gradient(90deg, #0009, #0006), var(--line-hero-image); }
+ .line-athleisure .fiber-card .line-card-copy > p { font-size: 14px; line-height: 22px; }
+}
+@media (max-width: 360px) { .line-athleisure .line-color-palette { grid-template-columns: repeat(5,40px); } }

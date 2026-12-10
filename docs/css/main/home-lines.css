@@ -214,3 +214,11 @@
     .home-lines .product-divider,
     .home-lines .product-details { transition: none; }
 }
+
+/* A linked card navigates on the first tap; its description stays readable. */
+@media (hover: none), (pointer: coarse) {
+    .home-lines a.product-item .product-content { top: 48%; }
+    .home-lines a.product-item .product-title { font-size: 20px; line-height: 32px; text-align: left; }
+    .home-lines a.product-item .product-divider,
+    .home-lines a.product-item .product-details { opacity: 1; visibility: visible; transform: none; }
+}
