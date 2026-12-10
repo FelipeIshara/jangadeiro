@@ -348,6 +348,12 @@
     cursor: default;
 }
 
+/* Mouse/touch need no bounding box; keyboard focus follows the state's shape. */
+#svg-map a:focus:not(:focus-visible),
+#svg-map .representative-state:focus-visible {
+    outline: none;
+}
+
 #svg-map path {
     fill: transparent;
     stroke: transparent;

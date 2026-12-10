@@ -95,7 +95,7 @@ No levantamento inicial, nenhuma página havia sido validada no navegador ou apr
 | Rotas das páginas novas e relação entre Portfólio e as cinco linhas | Ao iniciar a base de produtos, antes de conectar os links |
 | Escopo de Quem somos e Atendimento como páginas próprias | Antes de alterar home e menu |
 | Existência de layout mobile e comportamento esperado das interações | Na primeira página de referência; registrar adaptações quando necessário |
-| Rodapé definitivo: há uma versão auxiliar fora dos frames de página | Antes de propagar a mudança para o site |
+| URLs dos perfis novos de atendimento no rodapé | Antes de ativar os três itens visuais pendentes; referência visual escolhida: `2085:1381` |
 | Ambiente de publicação e configuração de envio | Antes de validar integração ou publicar |
 
 Essas definições não impedem a preparação técnica. Evite remover páginas ou conteúdo existente com base apenas no levantamento.
@@ -126,6 +126,19 @@ A ordem é uma proposta de trabalho, não aprovação automática das decisões 
 - Verificado em Chrome headless: geometria e títulos sem transbordamento em 1440, 1280, 1201, 1200, 1024, 861, 860, 768, 581, 580, 550, 450, 390 e 320 px; detalhes de Activewear dentro do card; hover/saída, Enter/Espaço/Escape, toque para abrir/fechar, deslizar sem abrir detalhes acidentalmente, avanço até o último card com bloqueio da seta no final e redução de movimento. Capturas desktop e mobile foram inspecionadas. SVGs locais carregados com suas dimensões originais; fonte Inter carregada. Sintaxe de `main.js`, referências locais e whitespace do diff conferidos. O corpo da Home fora dessa seção foi comparado com a versão anterior e preservado.
 - Limites: não houve teste de envio de email, aprovação do cliente ou validação em Safari/Firefox. Detectou-se largura excedente no documento a 861 px que permanece mesmo ocultando Nossas linhas; não foi corrigida por estar fora do escopo da seção.
 - Consultas desta implementação: duas leituras de contexto de design e duas de interações, além da abertura de sessão e leitura das instruções do MCP. Não representam saldo disponível da conta.
+
+## Progresso: faixa de atendimento, rodapé e foco do mapa
+
+- Faixa adicionada somente na Home, entre Representantes Jangadeiro e Trabalhe conosco, conforme [frame `1706:4108`](https://www.figma.com/design/g38Hue6OGg1N1CjtL0iol5/Jangadeiro?node-id=1706-4108). Os cinco benefícios usam os assets locais em `docs/images/representatives/`; os textos permanecem legíveis e se reorganizam em três, duas ou uma coluna nas larguras menores.
+- Ajuste posterior solicitado: a lista de benefícios utiliza o mesmo `.container` do bloco Representantes, sem centralização ou recuo independente. O primeiro ícone acompanha a margem esquerda do título e do texto nos breakpoints existentes. Conferido no Chrome em 1920, 1440, 1024, 390 e 320 px: mesmas coordenadas de início e itens sem transbordamento.
+- Correção do ajuste de alinhamento: restaurado `box-sizing: border-box` na lista para incluir o padding vertical na altura mínima de 120 px, evitando a faixa de 180 px no desktop. Em layouts com várias linhas, a altura continua se adaptando ao conteúdo.
+- O ícone de localização veio fragmentado em vetores no contexto do Figma. A exportação PNG trouxe um fundo cinza indesejado; foi substituída pela composição das camadas SVG originais, preservadas sem alteração e sem novas dependências.
+- Rodapé implementado nas quatro páginas existentes, com CSS compartilhado e markup estático em cada HTML, conforme [frame `2085:1381`](https://www.figma.com/design/g38Hue6OGg1N1CjtL0iol5/Jangadeiro?node-id=2085-1381). Usa assets locais em `docs/images/footer/`, tipografia Inter, colunas institucionais/atendimento/redes e copyright de 2026. Substitui o conteúdo do rodapé anterior pelo conteúdo dessa referência.
+- Sustentabilidade usa `#top` na própria página e o caminho relativo correspondente nas demais. Trabalhe conosco usa `#work-with` na Home e `../#work-with` nas páginas internas. Os destinos já existentes de Instagram principal e LinkedIn foram mantidos.
+- Pendentes de URL confirmada: `@jangadeirotextil.fortaleza`, `@jangadeirotextiloutlet` e `@jangadeirotextil.pernambuco`. Esses três itens têm o visual previsto, sem links falsos, sem `href="#"` e sem comportamento de navegação. Ativá-los depois da definição do usuário.
+- Mapa: removido o retângulo nativo de foco após clique/toque; a indicação por teclado permanece como contorno branco acompanhando o formato do estado. O clique continua abrindo o contato do representante.
+- Validação realizada em Chrome headless: faixa e rodapé da Home em 1440, 1024 e 390 px; rodapé das quatro páginas nessas mesmas larguras; checagens adicionais de transbordamento dos componentes em 1251, 861, 601 e 320 px. Inspecionadas capturas desktop/mobile, carregamento e geometria dos assets. O rodapé desktop tem 292 px de altura como a referência. Conferidos clique real no mapa, abertura do contato, ausência de outline retangular e foco visível por teclado. Links, âncoras e assets locais das quatro páginas foram verificados; `git diff --check` passou.
+- Limites: não foram testados envios de formulário, destinos externos ou outros navegadores. A faixa é informativa; os estados de hover dos componentes no protótipo não acrescentam ações de navegação nesta implementação.
 
 ## Rotina de validação sugerida
 
