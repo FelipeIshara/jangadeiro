@@ -74,8 +74,8 @@ Os frames abaixo foram localizados por metadados. A presença de um frame não c
 | Activewear | Implementada em `/products/activewear/`, com acesso pelo card da Home | [1668:3801](https://www.figma.com/design/g38Hue6OGg1N1CjtL0iol5/Jangadeiro?node-id=1668-3801) |
 | Athleisure | Implementada em `/products/athleisure/`, com acesso pelo card da Home | [1674:639](https://www.figma.com/design/g38Hue6OGg1N1CjtL0iol5/Jangadeiro?node-id=1674-639) |
 | Underwear | Implementada em `/products/underwear/`, com acesso pelo card da Home | [1662:3343](https://www.figma.com/design/g38Hue6OGg1N1CjtL0iol5/Jangadeiro?node-id=1662-3343) |
-| Casual | Não implementada | [1670:4229](https://www.figma.com/design/g38Hue6OGg1N1CjtL0iol5/Jangadeiro?node-id=1670-4229) |
-| Beachwear | Não implementada | [1570:1801](https://www.figma.com/design/g38Hue6OGg1N1CjtL0iol5/Jangadeiro?node-id=1570-1801) |
+| Casual | Implementada em `/products/casual/`, com acesso pelo card da Home | [1670:4229](https://www.figma.com/design/g38Hue6OGg1N1CjtL0iol5/Jangadeiro?node-id=1670-4229) |
+| Beachwear | Implementada em `/products/beachwear/`, com acesso pelo card da Home | [1570:1801](https://www.figma.com/design/g38Hue6OGg1N1CjtL0iol5/Jangadeiro?node-id=1570-1801) |
 
 No levantamento inicial, nenhuma página havia sido validada no navegador ou aprovada visualmente. Os estados acima descrevem a presença de código e o levantamento estrutural; o progresso posterior está registrado abaixo.
 
@@ -180,6 +180,28 @@ A ordem é uma proposta de trabalho, não aprovação automática das decisões 
 - Conhecer estampas e Falar com um especialista continuam visuais, aguardando destinos (P17), assim como os três perfis de atendimento do rodapé (P07).
 - Validado no Chrome em 1440, 1024, 390 e 320 px, sem transbordamento horizontal ou imagens quebradas. Capturas desktop/mobile inspecionadas; conferidos detalhes, Enter/Escape, nove tecnologias, menu mobile e navegação pelo card da Home. Assets, links, âncoras locais, IDs e sintaxe dos scripts conferidos. Não inclui Safari/Firefox, envio de formulários ou aprovação pelo cliente.
 - Figma: um contexto completo, uma leitura de interações e quatro contextos pontuais (gramaturas e hero), além da abertura de sessão. Ampliação comunicada antes das consultas; nenhuma alteração no design.
+
+## Progresso: Casual
+
+- Página em `docs/products/casual/index.html`, com cabeçalho, rodapé e componentes compartilhados das linhas. Variações em `docs/css/products/casual.css` e assets em `docs/images/products/casual/`. Card da Home conectado à rota; descrições continuam visíveis em dispositivos de toque.
+- Implementados hero com entrada automática, três fibras, três gramaturas, cinco aplicações em carrossel (T-shirts, polos, workwear, moda fashion e bermuda), nove tecnologias, seis estampas e 16 cores em neutros, terrosos e pontos de cor. Estamparia usa distância fixa entre descrição e chamada, evitando o botão empurrado para o fim da coluna.
+- Gramaturas consultadas: até 160 g/m², 160 a 220 g/m² e acima de 240 g/m². Tecnologias reutilizam os mesmos estados do protótipo das linhas anteriores. Preservadas diferenças de fotos, ícones, recortes, tipografia e cartelas da linha.
+- Sem referência mobile confirmada: fibras/gramaturas em coluna, tecnologias em duas colunas com detalhes expansíveis, estamparia e cores empilhadas, hero com contraste adicional. Carrossel permite toque, controles de 44 px e setas/Home/End ao focar a faixa; respeita redução de movimento.
+- Fotos otimizadas para JPEG, com proporções preservadas: aproximadamente 119,2 MB passaram para 5,3 MB. SVGs originais preservados. Materiais auxiliares de implementação e validação permanecem na pasta temporária do sistema.
+- Conhecer estampas e Falar com um especialista continuam visuais por falta de destino confirmado (P17); os três perfis pendentes do rodapé também permanecem em P07.
+- Verificado em Chrome em 1440, 1024, 390 e 320 px: sem transbordamento horizontal nem imagens quebradas. Capturas desktop/mobile inspecionadas; conferidos detalhes de gramatura, nove tecnologias, Enter/Escape, acesso à quinta aplicação, navegação pelo carrossel, menu mobile e link da Home. Referências locais, âncoras, IDs e sintaxe do JavaScript conferidos. Sem validação em Safari/Firefox, envio de formulário ou aprovação do cliente.
+- Figma: um contexto completo, uma consulta de interações e quatro contextos pontuais (três gramaturas e hero final), além da abertura de sessão. Ampliação comunicada previamente; nenhuma alteração no Figma.
+
+## Progresso: Beachwear
+
+- Página em `docs/products/beachwear/index.html`, com cabeçalho, rodapé e componentes compartilhados das linhas. Variações em `beachwear.css`, fotos e SVGs locais em `images/products/beachwear/`; assets idênticos aos existentes foram reutilizados. Os cinco cards da Home agora navegam para suas páginas.
+- Implementados hero animado, três fibras, três gramaturas, quatro aplicações (esportes aquáticos, resort, piscina e praia), nove tecnologias, seis estampas e 22 cores em neutros, areia, oceano e accent. Estamparia mantém o destaque manuscrito e os dois parágrafos da referência; a galeria não estica seus espaços para acompanhar a coluna de cores.
+- Gramaturas: até 160 g/m², 170 a 250 g/m² e acima de 260 g/m², com explicações próprias consultadas. As tecnologias usam os mesmos estados do protótipo já implementados nas outras linhas. Texto da hero entra na primeira exibição, respeitando redução de movimento.
+- Adaptação sem referência mobile confirmada: cards em coluna, aplicações em quatro/duas/uma coluna conforme a largura, tecnologias em duas colunas com detalhes expansíveis por toque e teclado, estamparia/cores empilhadas e contraste adicional na hero.
+- Fotos otimizadas para JPEG com proporções preservadas: aproximadamente 131,7 MB passaram para 5,5 MB. SVGs originais preservados; carregamento adiado nas imagens fora da primeira tela. Materiais auxiliares permanecem na pasta temporária do sistema, fora do repositório.
+- Conhecer estampas e Falar com um especialista permanecem visuais, aguardando destinos (P17); três perfis do rodapé continuam pendentes (P07).
+- Verificado em Chrome em 1440, 1024, 390 e 320 px, sem transbordamento horizontal nem imagens quebradas. Capturas desktop/mobile inspecionadas, detalhes de gramaturas, Enter/Escape, nove tecnologias, menu mobile e link da Home conferidos. Referências locais, âncoras, IDs e sintaxe do JavaScript verificados. Não inclui Safari/Firefox, envio de formulários ou aprovação do cliente.
+- Figma: um contexto completo, uma consulta de interações e quatro contextos pontuais (gramaturas e hero final), além da abertura de sessão. Ampliação comunicada previamente; nenhuma alteração no design.
 
 ## Rotina de validação sugerida
 

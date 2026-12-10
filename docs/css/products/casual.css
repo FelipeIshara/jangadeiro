@@ -1,0 +1,33 @@
+.line-casual { --line-hero-image: url("../../images/products/casual/image1.jpg"); --line-contact-image: url("../../images/products/casual/container.jpg"); }
+.line-casual .line-hero-photo { background-position: center 25%; }
+.line-casual .fiber-card:first-child h3 { font-size: 18px; line-height: 32px; font-weight: 600; }
+.line-casual .fiber-card:nth-child(1) .line-card-photo > img { width: 100%; height: 504.0px; left: 0; top: 0.0px; }
+.line-casual .fiber-card:nth-child(2) .line-card-photo > img { width: 100%; height: 504.0px; left: 0; top: 0.0px; }
+.line-casual .fiber-card:nth-child(3) .line-card-photo > img { width: 100%; height: 504.0px; left: 0; top: 0.0px; }
+.line-casual .weight-card-0 .weight-photo > img { width: 102.5%; height: 520.186px; left: -1.05%; top: -35.622px; }
+.line-casual .weight-card-1 .weight-photo > img { width: 105.03%; height: 532.998px; left: -2.56%; top: -39.987px; }
+.line-casual .weight-card-2 .weight-photo > img { width: 103.69%; height: 526.24px; left: -1.58%; top: -48.998px; }
+.line-casual .application-card-0 .application-photo > img { width: 100%; height: 369.655px; left: 0; top: 0.0px; }
+.line-casual .application-card-1 .application-photo > img { width: 100.06%; height: 369.89px; left: -0.03%; top: -27.589px; }
+.line-casual .application-card-2 .application-photo > img { width: 105.11%; height: 388.549px; left: -2.56%; top: -34.545px; }
+.line-casual .application-card-3 .application-photo > img { width: 100%; height: 369.655px; left: 0; top: -5.217px; }
+.line-casual .application-card-4 .application-photo > img { width: 100%; height: 369.655px; left: 0; top: 0.141px; }
+.line-casual .line-print-intro .line-cta { margin-top: 48px; }
+.line-casual .swatch-f0e6de { border: 1px solid #b7b7b7; }
+.line-casual .swatch-f0e6de { background: #f0e6de; }
+.line-casual .swatch-d6c7bc { background: #d6c7bc; }
+.line-casual .swatch-ad9c92 { background: #ad9c92; }
+.line-casual .swatch-8a776e { background: #8a776e; }
+.line-casual .swatch-141315 { background: #141315; }
+.line-casual .swatch-cea17c { background: #cea17c; }
+.line-casual .swatch-b9614a { background: #b9614a; }
+.line-casual .swatch-9b5c50 { background: #9b5c50; }
+.line-casual .swatch-785541 { background: #785541; }
+.line-casual .swatch-7b553d { background: #7b553d; }
+.line-casual .swatch-4c0813 { background: #4c0813; }
+.line-casual .swatch-212e4a { background: #212e4a; }
+.line-casual .swatch-490913 { background: #490913; }
+.line-casual .swatch-373522 { background: #373522; }
+.line-casual .swatch-d18926 { background: #d18926; }
+.line-casual .swatch-1e2942 { background: #1e2942; }
+@media (max-width: 760px) { .line-casual .line-hero-photo { background-image: linear-gradient(90deg, #0009, #0006), var(--line-hero-image); background-position: 65% center; } }

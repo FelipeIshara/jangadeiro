@@ -1,0 +1,44 @@
+.line-beachwear { --line-hero-image: url("../../images/products/beachwear/image1.jpg"); --line-contact-image: url("../../images/products/beachwear/frame147.jpg"); }
+.line-beachwear .line-hero-photo { background-position: center 25%; }
+.line-beachwear .line-print-gallery { align-self: start; }
+.line-beachwear .line-contact { background-size: auto, 100% 100%; }
+.line-beachwear .fiber-card:first-child h3 { font-size: 18px; line-height: 32px; font-weight: 600; }
+.line-beachwear .fiber-card:nth-child(1) .line-card-photo > img { width: 100%; height: 470.0px; left: 0; top: 0.0px; }
+.line-beachwear .fiber-card:nth-child(2) .line-card-photo > img { width: 100%; height: 470.0px; left: 0; top: 0.0px; }
+.line-beachwear .fiber-card:nth-child(3) .line-card-photo > img { width: 100%; height: 470.0px; left: 0; top: 0.0px; }
+.line-beachwear .weight-card-0 .weight-photo > img { width: 124.51%; height: 631.84px; left: -5.3%; top: -78.918px; }
+.line-beachwear .weight-card-1 .weight-photo > img { width: 109.26%; height: 554.47px; left: -8.34%; top: -9.997px; }
+.line-beachwear .weight-card-2 .weight-photo > img { width: 138.72%; height: 704.0px; left: -4.51%; top: 0.0px; }
+.line-beachwear .application-card-0 .application-photo > img { width: 107.24%; height: 427.512px; left: -5.69%; top: -17.531px; }
+.line-beachwear .application-card-1 .application-photo > img { width: 117.89%; height: 470.0px; left: -2.26%; top: -50.008px; }
+.line-beachwear .application-card-2 .application-photo > img { width: 110.12%; height: 438.98px; left: -5.06%; top: -69.983px; }
+.line-beachwear .application-card-3 .application-photo > img { width: 117.89%; height: 470.0px; left: 1.09%; top: -69.983px; }
+.line-beachwear .fiber-card .line-card-copy { min-height: 189px; }
+.line-beachwear .line-print-intro .line-divider { margin-bottom: 24px; }
+.line-beachwear .line-print-intro > p { margin-top: 24px; }
+.line-beachwear .line-print-intro em { font-family: "Birthstone Bounce", cursive; font-size: 28px; color: #d1412c; font-style: normal; }
+.line-beachwear .line-print-intro .line-cta { margin-top: 32px; }
+@media (max-width:760px) { .line-beachwear .fiber-card .line-card-copy { min-height: 0; } }
+.line-beachwear .swatch-e8ddd2 { background: #e8ddd2; }
+.line-beachwear .swatch-c4ad96 { background: #c4ad96; }
+.line-beachwear .swatch-9e8874 { background: #9e8874; }
+.line-beachwear .swatch-726356 { background: #726356; }
+.line-beachwear .swatch-5b524a { background: #5b524a; }
+.line-beachwear .swatch-0c0c0c { background: #0c0c0c; }
+.line-beachwear .swatch-eadfd4 { background: #eadfd4; }
+.line-beachwear .swatch-ccad8e { background: #ccad8e; }
+.line-beachwear .swatch-b38f6d { background: #b38f6d; }
+.line-beachwear .swatch-845f40 { background: #845f40; }
+.line-beachwear .swatch-5f3d27 { background: #5f3d27; }
+.line-beachwear .swatch-4f3221 { background: #4f3221; }
+.line-beachwear .swatch-04203e { background: #04203e; }
+.line-beachwear .swatch-06223d { background: #06223d; }
+.line-beachwear .swatch-144056 { background: #144056; }
+.line-beachwear .swatch-436f7d { background: #436f7d; }
+.line-beachwear .swatch-5f878f { background: #5f878f; }
+.line-beachwear .swatch-ecccb6 { background: #ecccb6; }
+.line-beachwear .swatch-e1835d { background: #e1835d; }
+.line-beachwear .swatch-d65c3c { background: #d65c3c; }
+.line-beachwear .swatch-b01a20 { background: #b01a20; }
+.line-beachwear .swatch-b11820 { background: #b11820; }
+@media (max-width: 760px) { .line-beachwear .line-hero-photo { background-image: linear-gradient(90deg, #0009, #0006), var(--line-hero-image); background-position: 65% center; } }

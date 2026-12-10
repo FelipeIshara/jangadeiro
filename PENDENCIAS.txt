@@ -48,13 +48,9 @@ registrando a decisão tomada. O README contém os frames e o histórico técnic
     Hoje são itens visuais com data-pending-link="true", sem href.
     Instagram principal e LinkedIn já têm links; não estão pendentes.
 
-[ ] P08 - Cards e chamada Conheça a linha na Home (parcialmente concluído).
-    Activewear, Athleisure e Underwear já navegam para suas rotas em /products/;
-    suas descrições ficam visíveis em dispositivos de toque.
-    Casual e Beachwear ainda são botões para abrir detalhes,
-    sem navegação. Conectar cada destino conforme
-    a página correspondente for implementada. Preservar o acesso à descrição
-    por toque ao converter os cards para navegação.
+[x] P08 - Cards e chamada Conheça a linha na Home.
+    As cinco linhas navegam para suas rotas em /products/, incluindo Beachwear.
+    As descrições continuam visíveis em dispositivos de toque.
 
 [ ] P09 - Cards Nossas linhas da página atual /products/.
     Também são botões sem destino de produto. Mantêm o visual anterior, pois
@@ -68,14 +64,15 @@ registrando a decisão tomada. O README contém os frames e o histórico técnic
     e estamparia/cores. Validação técnica registrada no README; aprovação final
     pelo cliente continua separada da implementação.
 
-[ ] P11 - Athleisure, Underwear, Casual e Beachwear.
-    Parcialmente concluído: Athleisure implementada em /products/athleisure/,
+[x] P11 - Athleisure, Underwear, Casual e Beachwear.
+    Athleisure implementada em /products/athleisure/,
     com card da Home conectado e adaptações responsivas registradas no README.
     Underwear também implementada em /products/underwear/, com card conectado.
-    Restam Casual e Beachwear. Reutilizar a base compartilhada,
-    respeitando as diferenças de cada linha. Definir as rotas e demais acessos.
-    Conferir destinos de novos botões durante a leitura dos frames; ainda não
-    existe um levantamento completo de links internos dessas páginas futuras.
+    Casual também implementada em /products/casual/, com card conectado.
+    Beachwear implementada em /products/beachwear/, com card conectado.
+    As cinco linhas reutilizam a base, com conteúdo e variações próprios.
+    Destinos não confirmados das chamadas estão registrados em P17.
+    Aprovação final pelo cliente continua separada da implementação.
 
 [ ] P12 - Adaptação responsiva das páginas futuras.
     Nossas linhas não tem frame responsivo e sua adaptação já foi feita.
@@ -84,7 +81,7 @@ registrando a decisão tomada. O README contém os frames e o histórico técnic
     na implementação, registrando as escolhas. Não pressupor aprovação mobile
     apenas porque o desktop corresponde ao Figma.
 
-[ ] P17 - Chamadas visuais de Activewear, Athleisure e Underwear sem destino confirmado.
+[ ] P17 - Chamadas visuais das cinco linhas de produto sem destino confirmado.
     Conhecer estampas: definir se abre catálogo, PDF, página ou atendimento.
     Falar com um especialista: confirmar canal e contato específico.
     O protótipo só define hover, sem destino de clique nesses dois botões.
