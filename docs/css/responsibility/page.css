@@ -1,0 +1,357 @@
+/* Responsibility: composition from the supplied desktop screenshots. */
+.responsibility-page {
+    width: 100%;
+    font-family: "Inter", sans-serif;
+}
+
+.responsibility-main {
+    --responsibility-red: #701100;
+    --responsibility-duration: 1.8s;
+    background: #fff;
+    color: #000;
+}
+
+.responsibility-main *,
+.responsibility-main *::before,
+.responsibility-main *::after {
+    box-sizing: border-box;
+}
+
+.responsibility-shell {
+    position: relative;
+    width: calc(100% - 2 * clamp(24px, 9.0278vw, 130px));
+    max-width: 1180px;
+    margin-inline: auto;
+}
+
+.responsibility-main section {
+    position: relative;
+    overflow: hidden;
+    scroll-margin-top: 120px;
+}
+
+.responsibility-hero {
+    display: grid;
+    place-items: center;
+    height: 419px;
+    background: #29251e;
+    color: #fff;
+}
+
+.responsibility-hero-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.responsibility-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgb(0 0 0 / 48%);
+}
+
+.responsibility-hero .responsibility-shell {
+    z-index: 1;
+}
+
+.responsibility-hero h1 {
+    font-size: clamp(24px, 3.141vw, 45.23px);
+    font-weight: 600;
+    line-height: 1.353;
+    letter-spacing: .02em;
+    text-align: center;
+}
+
+.responsibility-row,
+.responsibility-stakeholders {
+    padding-block: 80px;
+}
+
+.responsibility-row .section-grid-2 {
+    grid-template-columns: minmax(0, 501fr) minmax(0, 547fr);
+    gap: 40px clamp(40px, 9.167vw, 132px);
+    align-items: start;
+}
+
+.responsibility-copy,
+.responsibility-values article {
+    min-width: 0;
+}
+
+.responsibility-heading {
+    display: grid;
+    grid-template-columns: 60px minmax(0, 1fr);
+    column-gap: 20px;
+    align-items: start;
+    margin-bottom: 24px;
+}
+
+.responsibility-heading > img {
+    display: block;
+    width: 60px;
+    height: 60px;
+}
+
+.responsibility-heading h2 {
+    margin: 0;
+    color: var(--responsibility-red);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 48px;
+    letter-spacing: .02em;
+}
+
+.responsibility-heading h2::after {
+    content: "";
+    display: block;
+    width: 51px;
+    height: 3px;
+    margin-top: 18px;
+    border-radius: 2px;
+    background: #000;
+}
+
+.responsibility-main p {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 32.4px;
+    letter-spacing: .02em;
+}
+
+.responsibility-photo {
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.responsibility-photo > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.responsibility-upcycling {
+    padding-bottom: 68px;
+}
+
+.responsibility-upcycling .section-grid-2 {
+    grid-template-columns: minmax(0, 580fr) minmax(0, 501fr);
+    column-gap: clamp(40px, 6.875vw, 99px);
+}
+
+.responsibility-upcycling .responsibility-copy {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.responsibility-upcycling .responsibility-photo {
+    grid-column: 1;
+    grid-row: 1;
+    aspect-ratio: 580 / 430;
+}
+
+.responsibility-cleanchain {
+    display: block;
+    width: min(480px, 100%);
+    height: auto;
+    margin-top: 32.4px;
+}
+
+.responsibility-waste .section-grid-2 {
+    align-items: center;
+}
+
+.responsibility-crc {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.responsibility-energy {
+    background: var(--responsibility-red);
+    color: #fff;
+}
+
+.responsibility-energy .section-grid-2 {
+    grid-template-columns: minmax(0, 501fr) minmax(0, 600fr);
+    column-gap: clamp(40px, 5.486vw, 79px);
+}
+
+.responsibility-energy .responsibility-heading h2,
+.responsibility-values .responsibility-heading h2 {
+    color: inherit;
+}
+
+.responsibility-energy .responsibility-heading h2::after {
+    background: #d1412c;
+}
+
+.responsibility-energy-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    margin: 0;
+}
+
+.responsibility-energy-gallery .responsibility-photo {
+    aspect-ratio: 285 / 346;
+    border-radius: 12px;
+}
+
+.responsibility-energy-gallery figcaption {
+    margin-top: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    text-transform: uppercase;
+}
+
+.responsibility-people .section-grid-2 {
+    grid-template-columns: minmax(0, 547fr) minmax(0, 537fr);
+    column-gap: clamp(40px, 6.667vw, 96px);
+}
+
+.responsibility-people .responsibility-copy {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.responsibility-people .responsibility-photo {
+    grid-column: 1;
+    grid-row: 1;
+    aspect-ratio: 547 / 457;
+    border-radius: 12px;
+}
+
+.responsibility-people p + p {
+    margin-top: 32.4px;
+}
+
+.responsibility-values {
+    min-height: 510px;
+    padding-block: 80px;
+    background: linear-gradient(rgb(88 16 0 / 86%), rgb(88 16 0 / 86%)),
+        url("../../images/desenho.webp") center / cover no-repeat;
+    color: #fff;
+}
+
+.responsibility-values .section-grid-2 {
+    gap: 48px clamp(40px, 7.639vw, 110px);
+    align-items: start;
+}
+
+.responsibility-values .responsibility-heading h2::after {
+    background: #fff;
+}
+
+.responsibility-values p {
+    color: #e4ccc4;
+}
+
+.responsibility-document {
+    display: inline-block;
+    min-height: 44px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.responsibility-document:hover,
+.responsibility-document:focus-visible {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+}
+
+.responsibility-document:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 6px;
+    border-radius: 2px;
+}
+
+.responsibility-page .nav-toggle {
+    min-width: 44px;
+    min-height: 44px;
+}
+
+/* Content is visible by default; JavaScript enables entry effects. */
+.has-responsibility-motion [data-responsibility-reveal]:not(.is-revealed) .responsibility-reveal {
+    opacity: 0;
+}
+
+.has-responsibility-motion .is-revealed:not(.is-settled) .responsibility-reveal {
+    animation: responsibility-entry var(--responsibility-duration) ease-out both;
+}
+
+@keyframes responsibility-entry {
+    from { opacity: 0; transform: translateY(32px); }
+    to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 1100px) {
+    .responsibility-heading {
+        grid-template-columns: 52px minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .responsibility-heading > img { width: 52px; height: 52px; }
+    .responsibility-heading h2 { font-size: 24px; line-height: 36px; }
+    .responsibility-energy-gallery { gap: 20px; }
+    .responsibility-energy-gallery figcaption { font-size: 14px; line-height: 22px; }
+}
+
+@media (max-width: 1000px) {
+    .responsibility-row,
+    .responsibility-stakeholders,
+    .responsibility-values { padding-block: 48px; }
+
+    .responsibility-main .section-grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+    }
+
+    .responsibility-upcycling .responsibility-copy,
+    .responsibility-upcycling .responsibility-photo,
+    .responsibility-people .responsibility-copy,
+    .responsibility-people .responsibility-photo {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .responsibility-photo { width: 100%; max-width: 620px; margin-inline: auto; }
+    .responsibility-crc { max-width: 547px; margin-inline: auto; }
+    .responsibility-energy-gallery { width: min(620px, 100%); margin-inline: auto; }
+    .responsibility-values { min-height: 0; }
+    .responsibility-values .section-grid-2 { gap: 44px; }
+}
+
+@media (max-width: 760px) {
+    .responsibility-shell { width: calc(100% - 40px); }
+    .responsibility-hero { height: 320px; }
+    .responsibility-heading { grid-template-columns: 44px minmax(0, 1fr); }
+    .responsibility-heading > img { width: 44px; height: 44px; }
+    .responsibility-heading h2 { font-size: 22px; line-height: 32px; }
+    .responsibility-heading h2::after { margin-top: 16px; }
+    .responsibility-main p { line-height: 29px; }
+    .responsibility-people p + p { margin-top: 24px; }
+    .responsibility-cleanchain { margin-top: 24px; }
+    .responsibility-energy-gallery { gap: 16px; }
+    .responsibility-energy-gallery figcaption { font-size: 13px; line-height: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .has-responsibility-motion [data-responsibility-reveal] .responsibility-reveal {
+        opacity: 1;
+        animation: none;
+    }
+}
+
+@media print {
+    .has-responsibility-motion [data-responsibility-reveal] .responsibility-reveal {
+        opacity: 1;
+        animation: none;
+    }
+}

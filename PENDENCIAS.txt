@@ -1,5 +1,5 @@
 PENDÊNCIAS DO SITE JANGADEIRO TÊXTIL
-Atualizado em: 10/12/2026
+Atualizado em: 11/12/2026
 
 Registro do que ficou para depois. Esta lista não autoriza remover conteúdo
 ou iniciar implementações. Marcar os itens como resolvidos quando concluídos,
@@ -12,21 +12,28 @@ registrando a decisão tomada. O README contém os frames e o histórico técnic
     Preservá-las até confirmar se serão mantidas, removidas ou transferidas
     para a página Quem somos. Não excluir textos e imagens antecipadamente.
 
-[ ] P02 - Quem somos e navegação institucional.
-    O Figma tem uma página própria; hoje o menu leva à seção /#origin.
-    Confirmar o escopo da página e o destino dos conteúdos da Home.
+[x] P02 - Quem somos e navegação institucional.
+    Nossa Origem implementada em /nossa-origem/, com os seis blocos da referência
+    e linha do tempo animada. Rota e alteração dos cabeçalhos aprovadas pelo
+    usuário; Quem somos agora abre a nova página. Os conteúdos da Home foram
+    preservados; sua possível remoção ou reorganização continua em P01.
 
 [ ] P03 - Destino da página atual de Produtos / Inspirar com moda.
     Existe em /products/, mas não foi localizado um equivalente direto entre
     os frames principais consultados. Definir se permanece como apresentação
     do portfólio, será reorganizada ou substituída, e para onde irá Portfólio.
 
-[ ] P04 - Atendimento.
-    Existe um frame próprio no Figma; o menu atual abre o Linktree.
-    Confirmar se haverá página local ou se o destino externo será mantido.
+[x] P04 - Atendimento.
+    Página implementada em /atendimento/ conforme o frame 1705:3683, com quatro
+    canais, apresentação animada e faixa de suporte. Os onze cabeçalhos abrem
+    a nova rota local. Telefones e WhatsApp conectados; Importados e Outlet
+    usam os números do Figma expressamente confirmados pelo usuário.
+    Adaptação responsiva e navegação verificadas; sem novos links pendentes.
 
 [ ] P05 - Revisão das demais diferenças em relação ao Figma.
-    Sustentabilidade e Responsabilidade ainda precisam de comparação detalhada.
+    Responsabilidade foi atualizada pelos prints fornecidos; resta a foto
+    exata de Eficiência operacional (P19). Sustentabilidade foi atualizada;
+    resta a conferência pontual descrita em P18.
     As partes da Home fora dos ajustes já pedidos não foram integralmente
     reconciliadas. Áreas brancas nas capturas contêm animações; não significam
     ausência de conteúdo. Consultar os frames somente na tarefa correspondente.
@@ -90,7 +97,23 @@ registrando a decisão tomada. O README contém os frames e o histórico técnic
     O cabeçalho reutilizado não implementa ainda o dropdown Portfólio do
     protótipo; revisar sua navegação junto da decisão P03 e das outras linhas.
 
+[ ] P19 - Responsabilidade: foto exata de Eficiência operacional.
+    A estrutura foi atualizada com os prints e os arquivos fornecidos.
+    O texto de Energia foi confirmado pelo usuário, inclusive os parágrafos
+    repetidos de Gestão de Resíduos. Upcycling, biomassa e ícones recebidos.
+    A foto local images/biomass-fuel.webp foi reutilizada provisoriamente,
+    mas a comparação final mostrou diferenças em relação à imagem do print.
+    Substituir pelo arquivo exato exportado do Figma quando fornecido.
+
 4. VERIFICAÇÕES TÉCNICAS DEIXADAS PARA DEPOIS
+
+[ ] P18 - Sustentabilidade: conferir estado final de Mudanças Climáticas.
+    O MCP bloqueou a consulta do nó 2451:1511 por limite do plano.
+    O bloco foi implementado com texto, foto e dimensões do contexto inicial
+    do frame 557:468 e a composição de imagem à esquerda dessa referência.
+    Recomparar com a variante final quando o acesso estiver disponível ou
+    houver captura fornecida pelo usuário. Os outros dez estados finais
+    foram consultados e a página passou pelas verificações responsivas.
 
 [ ] P13 - Transbordamento da Home em 861 px.
     Detectado na validação anterior e persistia mesmo ocultando Nossas linhas.

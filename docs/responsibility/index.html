@@ -14,16 +14,14 @@
     <link rel="stylesheet" href="../css/top-bar.css">
     <link rel="stylesheet" href="../css/header.css">
     <link rel="stylesheet" href="../css/footer.css">
-    <link rel="stylesheet" href="../css/components/bars.css">
-    <link rel="stylesheet" href="../css/responsibility/responsibility.css">
+    <link rel="stylesheet" href="../css/responsibility/page.css">
 
-    <script src="../script.js" defer></script>
+    <script src="../responsibility.js" defer></script>
     <script src="../main.js" defer></script>
     <script src="../smooth-scroll.js" defer></script>
-    <script src="https://kit.fontawesome.com/89c4ef0c32.js" crossorigin="anonymous"></script>
 </head>
 
-<body>
+<body class="responsibility-page">
 <header class="site-header">
     <div class="header-inner container" id="top">
         <div class="logo">
@@ -38,139 +36,132 @@
             <span class="nav-toggle-bar"></span>
         </button>
 
-        <nav class="main-nav">
+        <nav class="main-nav" aria-label="Navegação principal">
             <ul>
-                <li><a href="../#origin">QUEM SOMOS</a></li>
+                <li><a href="../nossa-origem/">QUEM SOMOS</a></li>
                 <li><a href="../products/">PORTFÓLIO</a></li>
                 <li><a href="../sustainability/">SUSTENTABILIDADE</a></li>
-                <li><a href="../responsibility/">RESPONSABILIDADE</a></li>
-                <li><a target="_blank" href="https://linktr.ee/jangadeiro.textil">ATENDIMENTO</a></li>
+                <li><a href="../responsibility/" aria-current="page">RESPONSABILIDADE</a></li>
+                <li><a href="../atendimento/">ATENDIMENTO</a></li>
             </ul>
         </nav>
     </div>
 </header>
 
-<section class="responsibility-hero">
-    <div class="container animate-left">
-        <h1>Responsabilidade</h1>
-    </div>
-</section>
+<main class="responsibility-main" id="main-content" aria-labelledby="responsibility-title">
+    <section class="responsibility-hero" data-responsibility-reveal aria-labelledby="responsibility-title">
+        <img class="responsibility-hero-photo" src="../images/responsibility-hero.webp" alt="" fetchpriority="high">
+        <div class="responsibility-shell">
+            <h1 class="responsibility-reveal" id="responsibility-title">Responsabilidade</h1>
+        </div>
+    </section>
 
-<main>
-    <section class="section-white block-upcycling">
-        <div class="container section-grid-2">
-            <figure class="section-media bar-media bar-media-long bar-dark animate-left bar-media-short-left">
-                <img src="../images/UPYCLING.webp" alt="Rolos de tecido na fábrica.">
-            </figure>
-
-            <article class="resp-text bar-title bar-title-right bar-dark animate-right">
-                <h2>Upcycling</h2>
+    <section class="section-white responsibility-row responsibility-upcycling" id="upcycling" data-responsibility-reveal aria-labelledby="upcycling-title">
+        <div class="responsibility-shell section-grid-2">
+            <div class="responsibility-copy responsibility-reveal">
+                <div class="responsibility-heading">
+                    <img src="../images/responsibility/icone-upcycling.png" alt="" width="60" height="60" loading="lazy">
+                    <h2 id="upcycling-title">Upcycling</h2>
+                </div>
                 <p>Damos novos destinos para sobras de produção, reinserindo materiais na cadeia de valor e reduzindo desperdícios.</p>
                 <p>Aproveitamos resíduos têxteis para criar novas aplicações, transformando o que seria descarte em soluções úteis e sustentáveis.</p>
-                <img class="animate-right logo3" src="../images/logo3.webp" alt="CleanChain, an ADEC Innovation.">
-            </article>
+                <img class="responsibility-cleanchain" src="../images/logo3.webp" alt="CleanChain, an ADEC Innovation." width="1078" height="306" loading="lazy">
+            </div>
+            <figure class="section-media responsibility-photo responsibility-reveal">
+                <img src="../images/responsibility/foto-upcycling.jpg" alt="Quatro grandes rolos brancos de tecido em suportes no interior da fábrica." width="1448" height="1086" loading="lazy">
+            </figure>
         </div>
     </section>
-    <section class="section-white block-residuos">
-        <div class="container section-grid-2">
-            <article class="resp-text bar-title bar-title-left bar-green animate-right">
-                <h2>Gestão De Resíduos</h2>
+
+    <section class="section-white responsibility-row responsibility-waste" id="gestao-residuos" data-responsibility-reveal aria-labelledby="waste-title">
+        <div class="responsibility-shell section-grid-2">
+            <div class="responsibility-copy responsibility-reveal">
+                <div class="responsibility-heading">
+                    <img src="../images/responsibility/icone-gestao-residuos.png" alt="" width="60" height="60" loading="lazy">
+                    <h2 id="waste-title">Gestão de resíduos</h2>
+                </div>
                 <p>Garantimos o cumprimento da legislação por meio de práticas responsáveis de descarte e destinação de resíduos sólidos.</p>
                 <p>Contamos com um plano de gerenciamento estruturado e com a coleta seletiva implantada, assegurando a correta separação e o encaminhamento adequado dos resíduos conforme suas características.</p>
-            </article>
-
-            <figure class="resp-logo animate-left section-media bar-media bar-media-long bar-green bar-media-short-right">
-                <img src="../images/computadores.webp" alt="Centro de Recondicionamento de Computadores Fortaleza.">
+            </div>
+            <figure class="section-media responsibility-reveal">
+                <img class="responsibility-crc" src="../images/ocr.webp" alt="CRC IAPS — Centro de Recondicionamento de Computadores Fortaleza." width="1000" height="500" loading="lazy">
             </figure>
-
-            <p class="resp-wide-text animate-right">Grande parte dos resíduos gerados é destinada à reciclagem. Já os resíduos têxteis são reaproveitados na fabricação de subprodutos e itens de artesanato, contribuindo para a redução de impactos e o uso mais eficiente dos recursos. Os resíduos eletrônicos são destinados ao Instituto de Assistência e Proteção Social (IAPS), por meio do Centro de Recondicionamento de Computadores de Fortaleza, promovendo a inclusão digital e o reaproveitamento de equipamentos.</p>
         </div>
     </section>
 
-    <section class="responsibility-energy">
-        <div class="container animate-left">
-            <h2>Energia</h2>
-            <p class="resp-wide-text">Monitoramos continuamente o uso dos recursos naturais e investimos em soluções que tornam nossos processos cada vez mais eficientes.
-                <br>
-                Adotamos tecnologias e melhorias voltadas à redução do consumo de energia, contribuindo para uma operação mais consciente e sustentável. Atualmente, utilizamos 50% de energia elétrica incentivada, proveniente de fontes renováveis.
-                <br>
-                Nosso parque fabril opera com iluminação em LED, e os equipamentos de ar-condicionado foram substituídos por modelos mais modernos e eficientes, reduzindo o consumo energético.
-            </p>
-
+    <section class="responsibility-row responsibility-energy" id="energia" data-responsibility-reveal aria-labelledby="energy-title">
+        <div class="responsibility-shell section-grid-2">
+            <div class="responsibility-copy responsibility-reveal">
+                <div class="responsibility-heading">
+                    <img src="../images/responsibility/icone-energia.svg" alt="" width="60" height="60" loading="lazy">
+                    <h2 id="energy-title">Energia</h2>
+                </div>
+                <p>Garantimos o cumprimento da legislação por meio de práticas responsáveis de descarte e destinação de resíduos sólidos.</p>
+                <p>Contamos com um plano de gerenciamento estruturado e com a coleta seletiva implantada, assegurando a correta separação e o encaminhamento adequado dos resíduos conforme suas características.</p>
+                <p>Utilizamos fontes renováveis como biomassa para reduzir o uso de combustíveis fósseis e tornar possível nossos processos mais sustentáveis.</p>
+            </div>
+            <div class="responsibility-energy-gallery responsibility-reveal">
+                <figure>
+                    <div class="responsibility-photo">
+                        <img src="../images/biomass-fuel.webp" alt="Instalação industrial com tanques e equipamentos de tratamento." loading="lazy">
+                    </div>
+                    <figcaption>Eficiência operacional</figcaption>
+                </figure>
+                <figure>
+                    <div class="responsibility-photo">
+                        <img src="../images/responsibility/foto-biomassa.jpg" alt="Mão segurando uma castanha com casca, utilizada como biomassa." width="1080" height="1350" loading="lazy">
+                    </div>
+                    <figcaption>Biomassa como combustível</figcaption>
+                </figure>
+            </div>
         </div>
     </section>
 
-    <section class="section-white block-biomassa">
-        <div class="container section-grid-2">
-            <figure class="section-media bar-media bar-media-short bar-dark animate-left">
-                <img src="../images/biomass-fuel.webp" alt="Sistema de tratamento industrial.">
-            </figure>
-
-            <article class="resp-text bar-title bar-title-right bar-dark animate-right">
-                <h2>Biomassa Como Combustível</h2>
-                <p>Utilizamos fontes renováveis, como biomassa, para reduzir o uso de combustíveis fósseis e tornar nossos processos mais sustentáveis.</p>
-            </article>
-        </div>
-    </section>
-
-    <section class="responsibility-people">
-        <div class="container section-grid-2">
-            <article class="people-intro animate-right">
-                <h2>Vidas Sustentáveis</h2>
-                <p>Acreditamos que sustentabilidade é construída no dia a dia. Buscamos gerar impacto positivo, contribuindo para as pessoas, para o mercado e para o ambiente ao nosso redor.</p>
-            </article>
-
-            <figure class="people-img people-img-green bar-media-band-right bar-green animate-left">
-                <svg class="people-img-mask people-img-mask-green" role="img" aria-label="Equipe da Jangadeiro Têxtil." viewBox="0 0 680 292" preserveAspectRatio="none">
-                    <defs>
-                        <clipPath id="people-img-green-clip" clipPathUnits="userSpaceOnUse">
-                            <path d="M 55 0 Q 47 0 45 8 L 0 284 Q 0 292 8 292 H 672 Q 680 292 680 284 V 8 Q 680 0 672 0 Z"></path>
-                        </clipPath>
-                    </defs>
-                    <image href="../images/equipe.webp" width="680" height="292" preserveAspectRatio="xMidYMid slice" clip-path="url(#people-img-green-clip)"></image>
-                </svg>
-            </figure>
-
-            <figure class="people-img people-img-red bar-media-band-left bar-red animate-left">
-                <svg class="people-img-mask people-img-mask-red" role="img" aria-label="Grupo de colaboradores da Jangadeiro Têxtil." viewBox="0 0 500 391" preserveAspectRatio="none">
-                    <defs>
-                        <clipPath id="people-img-red-clip" clipPathUnits="userSpaceOnUse">
-                            <path d="M 8 0 H 492 Q 500 0 500 8 L 469 383 Q 467 391 459 391 H 8 Q 0 391 0 383 V 8 Q 0 0 8 0 Z"></path>
-                        </clipPath>
-                    </defs>
-                    <image href="../images/equipe2.webp" width="500" height="391" preserveAspectRatio="xMidYMid slice" clip-path="url(#people-img-red-clip)"></image>
-                </svg>
-            </figure>
-
-            <article class="people-text animate-right">
-                <h2>Nossas Pessoas</h2>
+    <section class="section-white responsibility-row responsibility-people" id="nossas-pessoas" data-responsibility-reveal aria-labelledby="people-title">
+        <div class="responsibility-shell section-grid-2">
+            <div class="responsibility-copy responsibility-reveal">
+                <div class="responsibility-heading">
+                    <img src="../images/responsibility/icone-nossas-pessoas.png" alt="" width="60" height="60" loading="lazy">
+                    <h2 id="people-title">Nossas pessoas</h2>
+                </div>
                 <p>Atuamos com responsabilidade, promovendo o desenvolvimento e o bem-estar da sociedade e dos nossos colaboradores.</p>
                 <p>Nossos processos de integração, treinamento e desenvolvimento são estruturados para fortalecer a segurança no trabalho e a qualidade de vida de todos que se relacionam com o nosso negócio.</p>
                 <p>Também investimos nas comunidades do nosso entorno e incentivamos uma comunicação ética e transparente com clientes, fornecedores, colaboradores, governo e mercado, em todos os níveis.</p>
-            </article>
+            </div>
+            <figure class="section-media responsibility-photo responsibility-reveal">
+                <img src="../images/equipe2.webp" alt="Grupo de colaboradores da Jangadeiro Têxtil reunido para uma fotografia." loading="lazy">
+            </figure>
         </div>
     </section>
 
-    <section class="stakeholders">
-        <div class="container animate-left">
-            <h2>Stakeholders</h2>
+    <section class="section-white responsibility-stakeholders" id="stakeholders" data-responsibility-reveal aria-labelledby="stakeholders-title">
+        <div class="responsibility-shell responsibility-reveal">
+            <div class="responsibility-heading">
+                <img src="../images/responsibility/icone-stakeholders.png" alt="" width="60" height="60" loading="lazy">
+                <h2 id="stakeholders-title">Stakeholders</h2>
+            </div>
             <p>Mantemos um relacionamento transparente e contínuo com nossos stakeholders, incluindo clientes, colaboradores, fornecedores, parceiros e a comunidade.</p>
             <p>Buscamos compreender suas expectativas e necessidades, promovendo diálogo aberto e colaborativo, que contribui para o aprimoramento dos nossos processos e decisões.</p>
             <p>Por meio dessa interação, fortalecemos relações de confiança e alinhamos nossas práticas aos princípios de responsabilidade, ética e sustentabilidade.</p>
         </div>
     </section>
 
-    <section class="ethics">
-        <div class="container ethics-container section-grid-2">
-            <article class="animate-left">
-                <h2>Diversidade e Inclusão</h2>
-                <p>Asseguramos igualdade de oportunidades a todos os colaboradores, independentemente de gênero, raça ou qualquer outra condição. Atuamos com base em princípios éticos, combatendo qualquer forma de discriminação e não compactuando com práticas de trabalho ilegal ou degradante, em nossas operações ou na cadeia de parceiros.</p>
-                <a href="../pdfs/PoliticaDiversidadeInclusao.pdf" class="ethics-cta" target="_blank" rel="noopener noreferrer">Acesse</a>
+    <section class="responsibility-values" id="diversidade-etica" data-responsibility-reveal aria-label="Diversidade, inclusão, conduta e ética">
+        <div class="responsibility-shell section-grid-2">
+            <article class="responsibility-reveal" aria-labelledby="diversity-title">
+                <div class="responsibility-heading">
+                    <img src="../images/responsibility/icone-diversidade-inclusao.png" alt="" width="60" height="60" loading="lazy">
+                    <h2 id="diversity-title"><a class="responsibility-document" href="../pdfs/PoliticaDiversidadeInclusao.pdf" target="_blank" rel="noopener noreferrer" aria-label="Diversidade e inclusão: acessar política em PDF, abre em nova aba" title="Acessar política de diversidade e inclusão (PDF)">Diversidade e inclusão</a></h2>
+                </div>
+                <p>Asseguramos igualdade de oportunidades a todos os colaboradores, independentemente de gênero, raça ou qualquer outra condição.</p>
+                <p>Atuamos com base em princípios éticos, combatendo qualquer forma de discriminação e não compactuando com práticas de trabalho ilegal ou degradante, em nossas operações ou na cadeia de parceiros.</p>
             </article>
-            <article class="animate-right">
-                <h2>Conduta e Ética</h2>
+            <article class="responsibility-reveal" aria-labelledby="ethics-title">
+                <div class="responsibility-heading">
+                    <img src="../images/responsibility/icone-conduta-etica.png" alt="" width="60" height="60" loading="lazy">
+                    <h2 id="ethics-title"><a class="responsibility-document" href="../pdfs/CodigoCondutaEtica.pdf" target="_blank" rel="noopener noreferrer" aria-label="Conduta e ética: acessar código em PDF, abre em nova aba" title="Acessar código de conduta e ética (PDF)">Conduta e ética</a></h2>
+                </div>
                 <p>Promovemos um ambiente de trabalho pautado na responsabilidade, no respeito e no engajamento, incentivando a prática de valores éticos em todas as relações e atividades do dia a dia.</p>
-                <a href="../pdfs/CodigoCondutaEtica.pdf" class="ethics-cta" target="_blank" rel="noopener noreferrer">Acesse</a>
             </article>
         </div>
     </section>
