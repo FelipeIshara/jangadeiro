@@ -103,7 +103,6 @@ No levantamento inicial, nenhuma página havia sido validada no navegador ou apr
 | Manter, substituir ou reorganizar a página atual `/products/`; destino do item Portfólio | Antes de alterar a navegação pública |
 | Rotas das páginas novas e relação entre Portfólio e as cinco linhas | Ao iniciar a base de produtos, antes de conectar os links |
 | Existência de layout mobile e comportamento esperado das interações | Na primeira página de referência; registrar adaptações quando necessário |
-| URLs dos perfis novos de atendimento no rodapé | Antes de ativar os três itens visuais pendentes; referência visual escolhida: `2085:1381` |
 | Ambiente de publicação e configuração de envio | Antes de validar integração ou publicar |
 
 Essas definições não impedem a preparação técnica. Evite remover páginas ou conteúdo existente com base apenas no levantamento.
@@ -147,6 +146,12 @@ A ordem é uma proposta de trabalho, não aprovação automática das decisões 
 - Mapa: removido o retângulo nativo de foco após clique/toque; a indicação por teclado permanece como contorno branco acompanhando o formato do estado. O clique continua abrindo o contato do representante.
 - Validação realizada em Chrome headless: faixa e rodapé da Home em 1440, 1024 e 390 px; rodapé das quatro páginas nessas mesmas larguras; checagens adicionais de transbordamento dos componentes em 1251, 861, 601 e 320 px. Inspecionadas capturas desktop/mobile, carregamento e geometria dos assets. O rodapé desktop tem 292 px de altura como a referência. Conferidos clique real no mapa, abertura do contato, ausência de outline retangular e foco visível por teclado. Links, âncoras e assets locais das quatro páginas foram verificados; `git diff --check` passou.
 - Limites: não foram testados envios de formulário, destinos externos ou outros navegadores. A faixa é informativa; os estados de hover dos componentes no protótipo não acrescentam ações de navegação nesta implementação.
+
+### Atualização dos links de Instagram no rodapé
+
+- Os três perfis antes visuais agora são links nos dez rodapés: [@jangadeirotextil.fortaleza](https://www.instagram.com/jangadeirotextil.fortaleza/), [@jangadeirotextiloutlet](https://www.instagram.com/jangadeirotextiloutlet/) e [@jangadeirotextil.pernambuco](https://www.instagram.com/jangadeirotextil.pernambuco/). O perfil principal `@jangadeiro.textil` e o LinkedIn mantêm seus destinos. Atendimento segue com seu encerramento próprio, sem rodapé completo.
+- URLs construídas pelos nomes exatos já presentes no design/código, a pedido do usuário. O Instagram não pôde ser acessado pela ferramenta de leitura e as buscas não confirmaram os três perfis novos; a configuração dos links está concluída em P07, mas a disponibilidade/titularidade deve ser conferida na revisão de destinos externos de P16. Não considerar os perfis oficialmente verificados por esta alteração.
+- Os 30 itens foram convertidos para âncoras com `target="_blank"` e `rel="noopener noreferrer"`, preservando texto, ícones, classes e o conteúdo fora do rodapé. Conferidos os quatro pares @/URL em cada um dos dez rodapés (40 associações) e a remoção dos marcadores pendentes somente desses itens. Sem alterações em CSS ou JavaScript e sem novas consultas ao MCP. Os registros anteriores de P07 nas seções de implementação abaixo descrevem o estado anterior a esta atualização.
 
 ## Progresso: Activewear
 

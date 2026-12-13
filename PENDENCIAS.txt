@@ -47,13 +47,16 @@ registrando a decisão tomada. O README contém os frames e o histórico técnic
 
 2. ITENS VISUAIS SEM NAVEGAÇÃO
 
-[ ] P07 - Perfis novos de atendimento no rodapé das páginas existentes e novas.
-    Confirmar as URLs e então ativar:
+[x] P07 - Links dos perfis de atendimento no rodapé.
+    Os três itens antes visuais agora são links nos dez rodapés do site:
       @jangadeirotextil.fortaleza
       @jangadeirotextiloutlet
       @jangadeirotextil.pernambuco
-    Hoje são itens visuais com data-pending-link="true", sem href.
-    Instagram principal e LinkedIn já têm links; não estão pendentes.
+    URLs configuradas como https://www.instagram.com/<usuario>/, conforme
+    os nomes já exibidos e a solicitação do usuário, com abertura em nova aba.
+    Instagram principal e LinkedIn foram preservados. A consulta automática
+    não confirmou a existência/titularidade dos três perfis novos; incluir
+    essa conferência na revisão dos destinos externos antes da entrega (P16).
 
 [x] P08 - Cards e chamada Conheça a linha na Home.
     As cinco linhas navegam para suas rotas em /products/, incluindo Beachwear.
@@ -93,7 +96,7 @@ registrando a decisão tomada. O README contém os frames e o histórico técnic
     Falar com um especialista: confirmar canal e contato específico.
     O protótipo só define hover, sem destino de clique nesses dois botões.
     Não foram associados ao PDF ou WhatsApp existente por suposição.
-    Os três perfis de rodapé de P07 também permanecem visuais nessas páginas.
+    Os três perfis do rodapé já receberam os links correspondentes (P07).
     O cabeçalho reutilizado não implementa ainda o dropdown Portfólio do
     protótipo; revisar sua navegação junto da decisão P03 e das outras linhas.
 
@@ -138,15 +141,18 @@ registrando a decisão tomada. O README contém os frames e o histórico técnic
 [ ] P16 - Ambiente de publicação e conferência final.
     Documentar hospedagem, raiz pública docs/, disponibilidade de libs/ e
     configuração do PHP. Conferir navegação completa, assets e destinos
-    externos antes da entrega. As verificações anteriores usaram Chrome;
-    Safari/Firefox e a aprovação final do cliente ainda não foram registrados.
+    externos antes da entrega.
+    Os três novos perfis de Instagram do rodapé estão vinculados pelos @,
+    mas sua disponibilidade/titularidade requer conferência manual (P07).
+    As verificações anteriores usaram Chrome; Safari/Firefox e a aprovação
+    final do cliente ainda não foram registrados.
 
 JÁ CONCLUÍDO - NÃO TRATAR COMO PENDÊNCIA
 
 - Ajuste visual e responsivo de Nossas linhas na Home; Activewear sem quebra.
 - Faixa de benefícios com os cinco ícones.
 - Alinhamento da faixa ao título/texto e correção da altura desktop de 120 px.
-- Novo rodapé nas quatro páginas, com os três destinos novos listados em P07.
+- Novo rodapé compartilhado, com os três destinos de Instagram ativados (P07).
 - Remoção do retângulo de foco após clique no mapa, preservando foco por teclado.
 
 Ao resolver uma pendência, atualizar este arquivo e o README quando a decisão
