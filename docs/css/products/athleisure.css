@@ -1,4 +1,4 @@
-.line-athleisure { --line-hero-image: url("../../images/products/athleisure/image1.jpg"); --line-hero-position-y: 15%; --line-contact-image: url("../../images/products/athleisure/container.jpg"); }
+.line-athleisure { --line-hero-image: url("../../images/products/athleisure/image1.jpg"); --line-hero-position-y: 15%; --line-hero-image-ratio: 1.76904; --line-hero-focus-x: .79; --line-contact-image: url("../../images/products/athleisure/container.jpg"); }
 .line-athleisure .line-hero-rule { background: #d1412c; }
 .line-athleisure .application-card .line-card-copy { min-height: 108px; }
 .line-athleisure .application-card .line-card-copy p { white-space: normal; }
@@ -30,7 +30,4 @@
 .line-athleisure .swatch-da9363 { background: #da9363; }
 .line-athleisure .swatch-838b7d { background: #838b7d; }
 .line-athleisure .swatch-e7e4e3 { background: #e7e4e3; }
-@media (max-width: 760px) {
- .line-athleisure .line-hero-photo { background-image: linear-gradient(90deg, #0009, #0006), var(--line-hero-image); }
-}
 @media (max-width: 360px) { .line-athleisure .line-color-palette { grid-template-columns: repeat(5,40px); } }

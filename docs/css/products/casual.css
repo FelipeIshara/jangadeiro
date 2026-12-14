@@ -1,4 +1,4 @@
-.line-casual { --line-hero-image: url("../../images/products/casual/image1.jpg"); --line-contact-image: url("../../images/products/casual/container.jpg"); }
+.line-casual { --line-hero-image: url("../../images/products/casual/image1.jpg"); --line-hero-image-ratio: 2.45734; --line-hero-focus-x: .73; --line-contact-image: url("../../images/products/casual/container.jpg"); }
 .line-casual .fiber-card:nth-child(1) .line-card-photo > img { width: 100%; height: 504.0px; left: 0; top: 0.0px; }
 .line-casual .fiber-card:nth-child(2) .line-card-photo > img { width: 100%; height: 504.0px; left: 0; top: 0.0px; }
 .line-casual .fiber-card:nth-child(3) .line-card-photo > img { width: 100%; height: 504.0px; left: 0; top: 0.0px; }
@@ -28,4 +28,3 @@
 .line-casual .swatch-373522 { background: #373522; }
 .line-casual .swatch-d18926 { background: #d18926; }
 .line-casual .swatch-1e2942 { background: #1e2942; }
-@media (max-width: 760px) { .line-casual .line-hero-photo { background-image: linear-gradient(90deg, #0009, #0006), var(--line-hero-image); background-position: 65% center; } }

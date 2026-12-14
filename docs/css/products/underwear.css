@@ -1,4 +1,4 @@
-.line-underwear { --line-hero-image: url("../../images/products/underwear/image1.jpg"); --line-hero-position-y: 10%; --line-contact-image: url("../../images/products/underwear/frame147.jpg"); }
+.line-underwear { --line-hero-image: url("../../images/products/underwear/image1.jpg"); --line-hero-position-y: 10%; --line-hero-image-ratio: 1.79104; --line-hero-focus-x: .71; --line-contact-image: url("../../images/products/underwear/frame147.jpg"); }
 .line-underwear .line-contact { background-size: auto, 100% 100%; }
 .line-underwear .line-print-intro .line-divider { margin-bottom: 24px; }
 .line-underwear .line-print-intro > p { margin-top: 24px; }
@@ -29,6 +29,5 @@
 .line-underwear .swatch-4f2516 { background: #4f2516; }
 .line-underwear .swatch-432c53 { background: #432c53; }
 @media (max-width: 760px) {
- .line-underwear .line-hero-photo { background-image: linear-gradient(90deg, #0009, #0006), var(--line-hero-image); background-position: 65% center; }
  .line-underwear .line-print-intro .line-cta { margin-top: 24px; }
 }

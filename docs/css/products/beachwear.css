@@ -1,4 +1,4 @@
-.line-beachwear { --line-hero-image: url("../../images/products/beachwear/image1.jpg"); --line-contact-image: url("../../images/products/beachwear/frame147.jpg"); }
+.line-beachwear { --line-hero-image: url("../../images/products/beachwear/image1.jpg"); --line-hero-image-ratio: 2.45734; --line-hero-focus-x: .72; --line-contact-image: url("../../images/products/beachwear/frame147.jpg"); }
 .line-beachwear .line-print-gallery { align-self: start; }
 .line-beachwear .line-contact { background-size: auto, 100% 100%; }
 .line-beachwear .fiber-card:nth-child(1) .line-card-photo > img { width: 100%; height: 470.0px; left: 0; top: 0.0px; }
@@ -37,4 +37,3 @@
 .line-beachwear .swatch-d65c3c { background: #d65c3c; }
 .line-beachwear .swatch-b01a20 { background: #b01a20; }
 .line-beachwear .swatch-b11820 { background: #b11820; }
-@media (max-width: 760px) { .line-beachwear .line-hero-photo { background-image: linear-gradient(90deg, #0009, #0006), var(--line-hero-image); background-position: 65% center; } }

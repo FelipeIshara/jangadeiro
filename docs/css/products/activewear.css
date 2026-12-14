@@ -1,4 +1,4 @@
-.line-activewear { --line-hero-image: url('../../images/products/activewear/image1.png'); --line-contact-image: url('../../images/products/activewear/frame147.png'); }
+.line-activewear { --line-hero-image: url('../../images/products/activewear/image1.png'); --line-hero-image-ratio: 2.45734; --line-hero-focus-x: .73; --line-contact-image: url('../../images/products/activewear/frame147.png'); }
 .line-activewear .weight-card-0 .weight-photo-viewport > img { width: 137.94%; height: 700px; left: -18.87%; top: -102px; }
 .line-activewear .weight-card-1 .weight-photo-viewport > img { width: 112.32%; height: 570px; left: -6.47%; top: -49px; }
 .line-activewear .weight-card-2 .weight-photo-viewport > img { width: 134.98%; height: 685px; left: -11.64%; top: -94px; }

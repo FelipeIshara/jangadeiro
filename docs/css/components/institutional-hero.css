@@ -1,0 +1,47 @@
+/* Shared title treatment for the Sustainability and Responsibility hero experiment. */
+.institutional-hero-content {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    padding-block: 32px clamp(32px, 4vw, 56px);
+}
+
+.institutional-hero-title {
+    max-width: 100%;
+    margin: 0;
+    color: #fff;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(30px, 3.8vw, 54px);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -.025em;
+    text-align: right;
+    text-transform: uppercase;
+    text-shadow: 0 2px 12px #0003;
+}
+
+.institutional-hero-title::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 3px;
+    margin-top: 20px;
+    margin-left: auto;
+    border-radius: 2px;
+    background: #d1412c;
+}
+
+.institutional-hero-content-start { align-items: flex-start; }
+.institutional-hero-content-start .institutional-hero-title { text-align: left; }
+.institutional-hero-content-start .institutional-hero-title::after { margin-left: 0; }
+.institutional-hero-title-compact { font-size: clamp(28px, 3.4vw, 48px); }
+
+@media (max-width: 760px) {
+    .institutional-hero-title { font-size: clamp(26px, 7vw, 34px); }
+    .institutional-hero-title-compact { font-size: clamp(24px, 6.4vw, 30px); }
+    .institutional-hero-title::after { width: 44px; margin-top: 16px; }
+}

@@ -6,10 +6,8 @@
 .sustain-section { position: relative; overflow: hidden; scroll-margin-top: 110px; }
 .sustain-hero { height: 419px; background: #201c15; color: #fff; }
 .sustain-hero-photo, .sustain-pillars-photo { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
-/* Original photo: reproduce the Figma crop and approximate its exposure filters in CSS. */
-.sustain-hero-photo { object-position: 23.56% 75.64%; transform: scale(1.0763); transform-origin: 23.56% center; filter: brightness(.3755) contrast(1.0661) saturate(1.12); }
-.sustain-hero .sustain-shell { height: 100%; display: grid; place-items: center; padding-bottom: 91px; }
-.sustain-hero h1 { font-size: clamp(26px,3.141vw,45.23px); line-height: 1.353; font-weight: 600; letter-spacing: .02em; text-align: center; }
+/* Keep the original exposure treatment; desktop uses cover without the extra zoom. */
+.sustain-hero-photo { object-position: 23.56% 75.64%; filter: brightness(.3755) contrast(1.0661) saturate(1.12); }
 .sustain-row { padding-block: 80px; }
 .sustain-row .sustain-shell { display: grid; grid-template-columns: minmax(0,501fr) minmax(0,547fr); column-gap: clamp(48px,9.167vw,132px); align-items: start; }
 .sustain-copy { min-width: 0; }
@@ -69,12 +67,11 @@
  .sustain-row-10 .sustain-photo > img { position: static; height: 100%; }
  .sustain-row-8 .sustain-photo { margin-top: 0; }
  .sustain-products { padding-block: 40px; }
- .sustain-hero .sustain-shell { padding-bottom: 60px; }
 }
 @media (max-width: 760px) {
  .sustain-shell { width: calc(100% - 40px); }
  .sustain-hero { height: 320px; }
- .sustain-hero h1 { font-size: clamp(22px,6.1vw,36px); }
+ .sustain-hero-photo { transform: scale(1.0763); transform-origin: 23.56% center; }
  .sustain-copy h2 { font-size: 24px; line-height: 36px; }
  .sustain-copy p, .sustain-band p, .sustain-topic p { line-height: 29px; }
  .sustain-copy .sustain-paragraph-spaced { margin-top: 24px; }
