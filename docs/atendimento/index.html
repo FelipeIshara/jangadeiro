@@ -33,8 +33,18 @@
 
         <nav id="contact-navigation" class="main-nav" aria-label="Navegação principal">
             <ul>
+                <li><a href="../">HOME</a></li>
                 <li><a href="../nossa-origem/">QUEM SOMOS</a></li>
-                <li><a href="../products/">PORTFÓLIO</a></li>
+                <li class="portfolio-nav">
+                    <button class="portfolio-toggle" type="button" aria-expanded="false" aria-controls="portfolio-links">PORTFÓLIO</button>
+                    <ul class="portfolio-links" id="portfolio-links" hidden aria-label="Linhas de produtos">
+                      <li><a href="../products/activewear/">activewear</a></li>
+                      <li><a href="../products/athleisure/">athleisure</a></li>
+                      <li><a href="../products/underwear/">underwear</a></li>
+                      <li><a href="../products/casual/">casual</a></li>
+                      <li><a href="../products/beachwear/">beachwear</a></li>
+                    </ul>
+                </li>
                 <li><a href="../sustainability/">SUSTENTABILIDADE</a></li>
                 <li><a href="../responsibility/">RESPONSABILIDADE</a></li>
                 <li><a href="./" aria-current="page">ATENDIMENTO</a></li>

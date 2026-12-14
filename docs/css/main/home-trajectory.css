@@ -1,0 +1,45 @@
+.home-trajectory {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 223px;
+    padding-block: 40px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.home-trajectory-copy {
+    width: calc(100% - 2 * clamp(24px, 9.0278vw, 130px));
+    max-width: 1180px;
+    margin-inline: auto;
+    color: #000;
+    font-family: "Inter", sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 32.4px;
+    text-align: left;
+}
+
+.home-trajectory-copy.is-visible {
+    animation-name: home-trajectory-reveal;
+    animation-duration: 2.083538s;
+}
+
+@keyframes home-trajectory-reveal {
+    from { opacity: 0; transform: translateY(180px); }
+    to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 1000px) {
+    .home-trajectory-copy { font-size: 18px; line-height: 30px; }
+}
+
+@media (max-width: 600px) {
+    .home-trajectory { min-height: 0; padding-block: 32px; }
+    .home-trajectory-copy { width: calc(100% - 40px); font-size: 16px; line-height: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+    .home-trajectory-copy,
+    .home-trajectory-copy.is-visible { opacity: 1; animation: none; }
+}

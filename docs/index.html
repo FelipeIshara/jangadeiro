@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="css/main/hero.css">
     <link rel="stylesheet" href="css/main/products.css">
     <link rel="stylesheet" href="css/main/home-lines.css">
-    <link rel="stylesheet" href="css/main/platform.css">
+    <link rel="stylesheet" href="css/main/home-trajectory.css">
     <link rel="stylesheet" href="css/main/representatives.css">
     <link rel="stylesheet" href="css/main/representatives-benefits.css">
     <link rel="stylesheet" href="css/main/work-with.css">
@@ -60,7 +60,16 @@
         <nav class="main-nav">
             <ul>
                 <li><a href="nossa-origem/">QUEM SOMOS</a></li>
-                <li><a href="products/">PORTFÓLIO</a></li>
+                <li class="portfolio-nav">
+                    <button class="portfolio-toggle" type="button" aria-expanded="false" aria-controls="portfolio-links">PORTFÓLIO</button>
+                    <ul class="portfolio-links" id="portfolio-links" hidden aria-label="Linhas de produtos">
+                      <li><a href="products/activewear/">activewear</a></li>
+                      <li><a href="products/athleisure/">athleisure</a></li>
+                      <li><a href="products/underwear/">underwear</a></li>
+                      <li><a href="products/casual/">casual</a></li>
+                      <li><a href="products/beachwear/">beachwear</a></li>
+                    </ul>
+                </li>
                 <li><a href="sustainability/">SUSTENTABILIDADE</a></li>
                 <li><a href="responsibility/">RESPONSABILIDADE</a></li>
                 <li><a href="atendimento/">ATENDIMENTO</a></li>
@@ -77,51 +86,8 @@
             <source src="videos/video-jangadeiro.mp4" type="video/mp4">
         </video>
     </section>
-     <!-- Nossa Origem -->
-    <section class="origin section-white" id="origin">
-        <div class="container origin-container section-grid-2">
-            <div class="origin-text-container origin-text-intro bar-title bar-title-left bar-green animate-left">
-                <h2>Nossa Origem</h2>
-                <p>Desde a década de 1940, o empresário Alberto Baquit (1924–2015) iniciou sua trajetória no setor têxtil trabalhando na loja de tecidos da família em Quixadá (CE) e, posteriormente, fundando em Fortaleza a Casa Baquit. Em 1945, ingressou na atividade industrial com uma unidade de produção de óleo vegetal a partir do algodão, o que levou ao beneficiamento da fibra e à entrada definitiva no setor têxtil. Em 1964, fundou uma fiação que se tornaria a Fiação Jangadeiro.</p>       
-            </div>
-
-            <figure class="origin-img-container origin-img-field section-media bar-media bar-media-long bar-green animate-right">
-                <img src="images/origin1.webp" alt="Sr. Alberto Baquit em uma plantação de algodão.">
-            </figure>
-
-            <figure class="origin-img-container origin-img-factory section-media bar-media bar-media-short bar-blue bar-media-short-left animate-right">
-                <img src="images/origin2.webp" alt="Interior da fábrica têxtil com maquinário de produção.">
-            </figure>
-
-            <div class="origin-text-container origin-text-final animate-left">
-                <p>Posteriormente, firmou sociedade com as famílias Otoch, Rabinovich e Steinbruch para criar a Finobras, que ganhou destaque nacional. Em 1982, surgiu também a Têxtil Baquit. Após o fim da Finobras em 1993, a Têxtil Baquit e a Fiação Jangadeiro uniram-se formando a TEBASA.</p>
-                <p>Em 1998, nasceu a Jangadeiro Têxtil, direcionada inicialmente para malharia e que, ao longo do tempo, incorporou novas tecnologias e tecidos planos em diversos acabamentos. Hoje, a empresa atua como um negócio têxtil, sendo uma indústria verticalizada, integrando fábrica, importação e revenda, com o propósito de inspirar e servir o mercado do vestuário brasileiro.</p>            
-            </div>
-        </div>
-    </section>
-    <!-- Nossa Plataforma -->
-    <section class="platform section-white">
-        <div class="container platform-container section-grid-2">
-            <div class="platform-text-container platform-text-intro bar-title bar-title-left bar-red animate-right">
-                <h2>Nossa Plataforma</h2>
-                <p>Somos um negócio têxtil que une indústria e importação para oferecer ao mercado do vestuário malhas e tecidos diferenciados, inspirados por informação de moda e inovação.
-                    Com estrutura industrial moderna, tecnologia e processos integrados, buscamos entregar qualidade, consistência e confiança em cada desenvolvimento.
-                </p>
-            </div>
-
-            <figure class="platform-img-container platform-img-aerial section-media bar-media bar-media-long-bottom bar-red animate-left">
-                <img src="images/platform.webp" alt="Vista aérea da estrutura fabril da Jangadeiro Têxtil.">
-            </figure>
-
-        </div>
-
-            <!-- PRODUTOS -->
-
-        <div class="platform-feature" style="position: relative; z-index: 1;">
-          <div class="container animate-left">
-            <p>Nossa trajetória é construída sobre décadas de conhecimento técnico, aliadas ao investimento contínuo em pesquisa, tecnologia e sustentabilidade, sempre com o propósito de inspirar e servir o mercado brasileiro de moda.</p>
-          </div>
-        </div>
+    <section class="home-trajectory" aria-label="Trajetória da Jangadeiro Têxtil">
+        <p class="home-trajectory-copy animate-left">Nossa trajetória é construída sobre décadas de conhecimento técnico, aliadas ao investimento contínuo em pesquisa, tecnologia e sustentabilidade, sempre com o propósito de inspirar e servir o mercado brasileiro de moda.</p>
     </section>
 
     <section class="products home-lines" id="products" aria-labelledby="home-lines-title">
@@ -252,7 +218,7 @@
                     c-6.241,0-11.263-5.052-11.263-11.259C425.16,173.816,430.182,168.763,436.423,168.763z"></path>
                     <text transform="matrix(1 0 0 1 422.7891 181.895)" fill="#FFFFFF">AL</text>
                   </a>
-                  <a xlink:href="#riograndedonorte" class="estado" name="Rio Grande do Norte" code="24">
+                  <a xlink:href="#riograndedonorte" class="estado representative-state" name="Rio Grande do Norte" code="24" data-region="nordeste" aria-label="Mostrar contato do representante para Rio Grande do Norte">
                     <path stroke="#FFFFFF" stroke-width="1.0404" stroke-linecap="round" stroke-linejoin="round" d="M404.698,138.795
                     c2.383-4.027,6.574-6.123,8.49-11.149c1.973-5.107,3.834-5.818,8.764-4.642c5.041,1.207,9.339,0.837,14.57,1.671
                     c7.534,1.193,6.848,10.968,9.206,16.516c-1.919,1.096-13.972,0.521-15.064-1.657c-1.041-2.067-2.904,7.107-5.094,7.3
@@ -400,7 +366,7 @@
                     c0.932-2.847,1.411-9.912,0.453-11.856c-0.165-0.331-3.52-7.232-2.547-8.108C186.306,297.688,182.334,299.415,183.198,294.536z"></path>
                     <text transform="matrix(1 0 0 1 213.2939 306.7236)" fill="#FFFFFF">MS</text>
                   </a>
-                  <a xlink:href="#goias" class="estado" name="Goiás" code="52">
+                  <a xlink:href="#goias" class="estado representative-state" name="Goiás" code="52" data-region="sul-sudeste" aria-label="Mostrar contato do representante para Goiás">
                     <path stroke="#FFFFFF" stroke-width="1.0404" stroke-linecap="round" stroke-linejoin="round" d="M237.768,270.519
                     c0.628-2.904,1.835-7.396,4.709-8.766c1.015-1.644,1.754-5.147,2.275-5.586c2.408-2.247,3.889-3.783,6.63-4.656
                     c3.723-1.205,3.338-5.342,4.846-8.165c1.504-2.845,4.736-1.15,5.942-3.382c1.479-2.834,0.741-6.161,2.189-8.874
@@ -432,7 +398,7 @@
                     C276.085,411.866,233.534,382.918,231.029,383.959z"></path>
                     <text transform="matrix(1 0 0 1 266.9111 387.7646)" fill="#FFFFFF">SC</text>
                   </a>
-                  <a xlink:href="#riograndedosul" class="estado" name="Rio Grande do Sul" code="43">
+                  <a xlink:href="#riograndedosul" class="estado representative-state" name="Rio Grande do Sul" code="43" data-region="sul-sudeste" aria-label="Mostrar contato do representante para Rio Grande do Sul">
                     <path stroke="#FFFFFF" stroke-width="1.0404" stroke-linecap="round" stroke-linejoin="round" d="M191.236,416.881
                     c0.52-2.684,7.38-8.409,9.477-10.351c0.37-0.359,8.599-10.08,9.174-8.329c-1.301-3.89,2.781-1.589,3.917-4.819
                     c0.26-0.521,7.04-4.821,7.109-4.795c1.436-0.191,6.721-3.695,7.421-3.257c1.204-2.028,8.927-1.479,8.653-0.824
@@ -474,7 +440,7 @@
                     c-4.708-0.353-5.53-1.613-9.858,0.631C262.993,300.562,262.336,299.274,262.881,297.305z"></path>
                     <text transform="matrix(1 0 0 1 328.4063 286.4561)" fill="#FFFFFF">MG</text>
                   </a>
-                  <a xlink:href="#riodejaneiro" class="estado" name="Rio de Janeiro" code="33">
+                  <a xlink:href="#riodejaneiro" class="estado representative-state" name="Rio de Janeiro" code="33" data-region="sul-sudeste" aria-label="Mostrar contato do representante para Rio de Janeiro">
                     <path stroke="#FFFFFF" stroke-width="1.0404" stroke-linecap="round" stroke-linejoin="round" d="M332.886,337.429
                     c-1.26-2.768,8.409-4.795,7.89-6.71c-3.177-1.864-4.602,1.148-6.63-2.959c4.274-0.686,9.533-4.49,13.831-3.562
                     c0.548-0.219,4.902-1.753,4.96,0.167c2.546-1.566,5.479-2.412,8.105-3.837c2.246-1.206,0.932-8.218,3.725-9.643

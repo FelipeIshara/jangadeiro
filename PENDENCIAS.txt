@@ -1,5 +1,5 @@
 PENDÊNCIAS DO SITE JANGADEIRO TÊXTIL
-Atualizado em: 11/12/2026
+Atualizado em: 13/12/2026
 
 Registro do que ficou para depois. Esta lista não autoriza remover conteúdo
 ou iniciar implementações. Marcar os itens como resolvidos quando concluídos,
@@ -7,21 +7,22 @@ registrando a decisão tomada. O README contém os frames e o histórico técnic
 
 1. DECISÕES DE CONTEÚDO E DESIGN COM O CLIENTE
 
-[ ] P01 - Home: Nossa Origem e Nossa Plataforma.
-    As seções atuais não aparecem com a mesma composição na Home do Figma.
-    Preservá-las até confirmar se serão mantidas, removidas ou transferidas
-    para a página Quem somos. Não excluir textos e imagens antecipadamente.
+[x] P01 - Home: Nossa Origem e Nossa Plataforma.
+    Remoção das duas seções autorizada pelo usuário em 13/12/2026 e concluída.
+    O parágrafo Nossa trajetória foi preservado em uma faixa branca independente,
+    sem foto de fundo, entre o vídeo e Nossas linhas. A página /nossa-origem/
+    permanece acessível por Quem somos; seus conteúdos não foram alterados.
 
 [x] P02 - Quem somos e navegação institucional.
     Nossa Origem implementada em /nossa-origem/, com os seis blocos da referência
     e linha do tempo animada. Rota e alteração dos cabeçalhos aprovadas pelo
-    usuário; Quem somos agora abre a nova página. Os conteúdos da Home foram
-    preservados; sua possível remoção ou reorganização continua em P01.
+    usuário; Quem somos agora abre a nova página. As seções antigas da Home
+    foram preservadas nessa etapa e removidas posteriormente conforme P01.
 
-[ ] P03 - Destino da página atual de Produtos / Inspirar com moda.
-    Existe em /products/, mas não foi localizado um equivalente direto entre
-    os frames principais consultados. Definir se permanece como apresentação
-    do portfólio, será reorganizada ou substituída, e para onde irá Portfólio.
+[x] P03 - Destino da página antiga de Produtos / Inspirar com moda.
+    Retirada da raiz pública por solicitação do usuário. HTML preservado em
+    archive/products/index.html; estilos e assets existentes mantidos para
+    possível restauração. Portfólio agora abre dropdown com as cinco linhas.
 
 [x] P04 - Atendimento.
     Página implementada em /atendimento/ conforme o frame 1705:3683, com quatro
@@ -62,9 +63,9 @@ registrando a decisão tomada. O README contém os frames e o histórico técnic
     As cinco linhas navegam para suas rotas em /products/, incluindo Beachwear.
     As descrições continuam visíveis em dispositivos de toque.
 
-[ ] P09 - Cards Nossas linhas da página atual /products/.
-    Também são botões sem destino de produto. Mantêm o visual anterior, pois
-    o ajuste recente foi limitado à Home. Decidir sua atualização junto de P03.
+[x] P09 - Cards da antiga página /products/.
+    Arquivados junto com a página, fora do site público (P03). Os cinco itens
+    do dropdown navegam diretamente para as páginas específicas de produtos.
 
 3. PÁGINAS E COMPORTAMENTOS A IMPLEMENTAR
 
@@ -81,7 +82,7 @@ registrando a decisão tomada. O README contém os frames e o histórico técnic
     Casual também implementada em /products/casual/, com card conectado.
     Beachwear implementada em /products/beachwear/, com card conectado.
     As cinco linhas reutilizam a base, com conteúdo e variações próprios.
-    Destinos não confirmados das chamadas estão registrados em P17.
+    Destinos das chamadas definidos e implementados conforme P17.
     Aprovação final pelo cliente continua separada da implementação.
 
 [ ] P12 - Adaptação responsiva das páginas futuras.
@@ -91,14 +92,14 @@ registrando a decisão tomada. O README contém os frames e o histórico técnic
     na implementação, registrando as escolhas. Não pressupor aprovação mobile
     apenas porque o desktop corresponde ao Figma.
 
-[ ] P17 - Chamadas visuais das cinco linhas de produto sem destino confirmado.
-    Conhecer estampas: definir se abre catálogo, PDF, página ou atendimento.
-    Falar com um especialista: confirmar canal e contato específico.
-    O protótipo só define hover, sem destino de clique nesses dois botões.
-    Não foram associados ao PDF ou WhatsApp existente por suposição.
+[x] P17 - Destinos das chamadas das cinco linhas de produto.
+    Confirmados pelo usuário e implementados em 13/12/2026.
+    Conhecer estampas: abre em nova aba o PDF fornecido, movido da raiz para
+    docs/pdfs/conhecer-estampas-jangadeiro.pdf, sem alterar seu conteúdo.
+    Falar com um especialista: abre o WhatsApp Nordeste, (85) 4009-3196,
+    pelo endereço https://wa.me/558540093196, em nova aba.
     Os três perfis do rodapé já receberam os links correspondentes (P07).
-    O cabeçalho reutilizado não implementa ainda o dropdown Portfólio do
-    protótipo; revisar sua navegação junto da decisão P03 e das outras linhas.
+    O dropdown Portfólio já foi implementado nos dez cabeçalhos ativos (P03).
 
 [ ] P19 - Responsabilidade: foto exata de Eficiência operacional.
     A estrutura foi atualizada com os prints e os arquivos fornecidos.
@@ -107,6 +108,13 @@ registrando a decisão tomada. O README contém os frames e o histórico técnic
     A foto local images/biomass-fuel.webp foi reutilizada provisoriamente,
     mas a comparação final mostrou diferenças em relação à imagem do print.
     Substituir pelo arquivo exato exportado do Figma quando fornecido.
+
+[ ] P20 - Hero Casual: foto com mais margem acima da cabeça.
+    Enquadramento desktop corrigido nas cinco linhas em 13/12/2026.
+    Em Casual, removido o corte adicional do layout, mas o arquivo original
+    do Figma (1440 x 586 px) já começa junto ao cabelo do modelo.
+    Para acrescentar respiro acima dele, obter uma versão da foto com mais
+    área superior. A foto atual e a altura do banner foram preservadas.
 
 4. VERIFICAÇÕES TÉCNICAS DEIXADAS PARA DEPOIS
 
@@ -122,12 +130,17 @@ registrando a decisão tomada. O README contém os frames e o histórico técnic
     Detectado na validação anterior e persistia mesmo ocultando Nossas linhas.
     Investigar o elemento responsável; não foi corrigido por estar fora do
     escopo dos ajustes solicitados. A faixa foi conferida separadamente.
+    Rechecado em 13/12 após remover Origem/Plataforma: ainda ocorre nessa largura;
+    o novo bloco de trajetória não transborda. A origem segue para investigação.
 
 [ ] P14 - Estados não destacados do mapa.
     Mantêm âncoras SVG como #bahia sem seções correspondentes na página.
     Apenas estados com representative-state abrem contatos. Definir se os
     demais devem ser não interativos ou receber atendimento; revisar a
     navegação por teclado junto dessa decisão. A borda preta já foi corrigida.
+    RN, RJ, RS e GO foram ativados em 13/12, somando oito estados com contato.
+    RN usa Nordeste; RJ/RS usam Sul e Sudeste; GO usa o mesmo contato de Sul e
+    Sudeste por definição expressa do usuário. Os demais não foram ativados.
 
 [ ] P15 - Formulário antes da publicação.
     Validar em ambiente adequado SMTP, remetente/destinatário, Turnstile,

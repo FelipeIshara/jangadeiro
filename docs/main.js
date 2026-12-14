@@ -25,6 +25,58 @@ if (navToggle && header && mainNav) {
     });
 }
 
+// Navigation disclosure shared by every live page.
+const portfolioNav = document.querySelector('.portfolio-nav');
+if (portfolioNav) {
+    const toggle = portfolioNav.querySelector('.portfolio-toggle');
+    const links = portfolioNav.querySelector('.portfolio-links');
+    const items = [...links.querySelectorAll('a')];
+    let pinned = false;
+    const setOpen = open => {
+        links.hidden = !open;
+        toggle.setAttribute('aria-expanded', String(open));
+        if (!open) pinned = false;
+    };
+    toggle.addEventListener('click', () => {
+        if (pinned) setOpen(false);
+        else { pinned = true; setOpen(true); }
+    });
+    portfolioNav.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse' && matchMedia('(min-width: 1051px)').matches) setOpen(true);
+    });
+    portfolioNav.addEventListener('pointerleave', event => {
+        if (event.pointerType === 'mouse' && !pinned && !portfolioNav.contains(document.activeElement)) setOpen(false);
+    });
+    portfolioNav.addEventListener('focusout', event => {
+        if (!portfolioNav.contains(event.relatedTarget)) setOpen(false);
+    });
+    portfolioNav.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+            event.preventDefault(); event.stopPropagation();
+            setOpen(false); toggle.focus();
+        } else if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
+            event.preventDefault(); setOpen(true);
+            const index = items.indexOf(document.activeElement);
+            const next = event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1 :
+                event.key === 'ArrowDown' ? (index + 1) % items.length : (index < 0 ? items.length - 1 : (index - 1 + items.length) % items.length);
+            items[next].focus();
+        }
+    });
+    document.addEventListener('click', event => {
+        if (!portfolioNav.contains(event.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !links.hidden) { setOpen(false); toggle.focus(); }
+    });
+    mainNav?.addEventListener('click', event => {
+        if (event.target.closest('a')) setOpen(false);
+    });
+    navToggle?.addEventListener('click', () => {
+        if (!header.classList.contains('menu-open')) setOpen(false);
+    });
+    matchMedia('(max-width: 1050px)').addEventListener('change', () => setOpen(false));
+}
+
 const productCarousels = document.querySelectorAll('[data-products-carousel]');
 
 productCarousels.forEach(carousel => {

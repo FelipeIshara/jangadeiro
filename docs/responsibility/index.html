@@ -38,8 +38,18 @@
 
         <nav class="main-nav" aria-label="Navegação principal">
             <ul>
+                <li><a href="../">HOME</a></li>
                 <li><a href="../nossa-origem/">QUEM SOMOS</a></li>
-                <li><a href="../products/">PORTFÓLIO</a></li>
+                <li class="portfolio-nav">
+                    <button class="portfolio-toggle" type="button" aria-expanded="false" aria-controls="portfolio-links">PORTFÓLIO</button>
+                    <ul class="portfolio-links" id="portfolio-links" hidden aria-label="Linhas de produtos">
+                      <li><a href="../products/activewear/">activewear</a></li>
+                      <li><a href="../products/athleisure/">athleisure</a></li>
+                      <li><a href="../products/underwear/">underwear</a></li>
+                      <li><a href="../products/casual/">casual</a></li>
+                      <li><a href="../products/beachwear/">beachwear</a></li>
+                    </ul>
+                </li>
                 <li><a href="../sustainability/">SUSTENTABILIDADE</a></li>
                 <li><a href="../responsibility/" aria-current="page">RESPONSABILIDADE</a></li>
                 <li><a href="../atendimento/">ATENDIMENTO</a></li>
@@ -50,7 +60,7 @@
 
 <main class="responsibility-main" id="main-content" aria-labelledby="responsibility-title">
     <section class="responsibility-hero" data-responsibility-reveal aria-labelledby="responsibility-title">
-        <img class="responsibility-hero-photo" src="../images/responsibility-hero.webp" alt="" fetchpriority="high">
+        <img class="responsibility-hero-photo responsibility-hero-photo-facade" src="../images/responsibility/foto-fachada-hero.jpg" alt="" width="2560" height="1706" fetchpriority="high">
         <div class="responsibility-shell">
             <h1 class="responsibility-reveal" id="responsibility-title">Responsabilidade</h1>
         </div>

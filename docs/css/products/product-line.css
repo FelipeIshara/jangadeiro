@@ -4,6 +4,10 @@
 .line-shell { width: calc(100% - 2 * clamp(20px, 5.556vw, 80px)); max-width: 1280px; margin-inline: auto; }
 .line-hero { min-height: 586px; position: relative; overflow: hidden; display: grid; align-items: center; color: #fff; }
 .line-hero-photo { position: absolute; inset: 0; background: linear-gradient(90deg, #0006 19%, transparent), var(--line-hero-image) center / cover; }
+/* Keep faces below the top edge on wide screens, including during the entrance zoom. */
+@media (min-width: 761px) {
+ .line-hero-photo { background-position: center var(--line-hero-position-y, 0%); transform-origin: 70% top; }
+}
 .line-hero-content { position: relative; padding-block: 50px; overflow: hidden; }
 .line-hero h1 { font-size: clamp(40px, 6.28vw, 90.44px); font-weight: 600; line-height: 1.106; letter-spacing: 2px; margin-block: 20px; }
 .line-hero .line-eyebrow { font-size: 28px; line-height: 48px; font-weight: 700; text-transform: uppercase; }
@@ -35,18 +39,32 @@
 .line-fiber-icon { position: absolute; left: 19px; bottom: 30px; background: #701100; border-radius: 50%; }
 .line-fiber-icon img { display: block; }
 .line-card-copy { padding: 24px 19px; }
-.fiber-card .line-card-copy { min-height: 222px; }
+.fiber-card, .weight-card { container-type: inline-size; }
+.fiber-card { display: flex; flex-direction: column; }
+.fiber-card .line-card-photo { flex-shrink: 0; }
+.fiber-card .line-card-copy { flex: 1; }
 .line-card h3 { font-size: 28px; line-height: 1.43; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
 .line-card-copy > p { margin-top: 12px; font-size: 16px; line-height: 1.8; letter-spacing: .02em; }
+/* Shared typography for fibers and weights; wrap naturally on narrow cards. */
+:is(.fiber-card, .weight-card) .line-card-copy h3 {
+    font-size: 20px;
+    font-size: clamp(16px, 5.3cqw, 20px);
+    line-height: 1.5;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+:is(.fiber-card, .weight-card) .line-card-copy > p:not(.line-script) { font-size: 16px; line-height: 1.8; letter-spacing: .02em; }
+/* Clip enlarged photos separately so informational popovers remain visible. */
 .weight-photo { height: 470px; overflow: visible; }
-.weight-photo > img { position: absolute; object-fit: cover; border-radius: 19px 19px 0 0; clip-path: inset(0 0 0 0 round 19px 19px 0 0); width: 100%; height: 470px; }
-.weight-photo { overflow: hidden; }
+.weight-photo-viewport { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+.weight-photo-viewport > img { position: absolute; object-fit: cover; width: 100%; height: 470px; }
 .weight-card .line-card-copy { min-height: 234px; }
 .line-card-copy > .line-script { font-family: "Birthstone Bounce", cursive; font-size: 36px; line-height: 1; color: #d1412c; }
-.line-weight-details { position: absolute; right: 16px; top: 16px; z-index: 3; }
-.line-weight-details summary { padding: 8px 12px; min-height: 44px; cursor: pointer; background: #fff; border-radius: 8px; font-size: 12px; list-style: none; }
+.line-weight-details { position: absolute; inset: 0; z-index: 3; }
+.line-weight-details summary { position: absolute; inset: 0; cursor: pointer; background: transparent; border-radius: 19px 19px 0 0; list-style: none; }
 .line-weight-details summary::-webkit-details-marker { display: none; }
-.line-weight-popover { position: absolute; right: 0; top: 48px; width: max-content; max-width: calc(100vw - 64px); }
+.weight-photo .line-weight-details summary:focus-visible { outline: 3px solid #d1412c; outline-offset: -4px; }
+.line-weight-popover { position: absolute; right: 16px; top: 16px; width: max-content; pointer-events: none; }
 .line-weight-popover > img { display: block; }
 .line-weight-popover > div { position: absolute; inset: 18px 20px 30px; font-size: 12px; line-height: 20px; }
 .line-weight-popover strong { display: block; font-size: 16px; margin-block: 8px 12px; }
@@ -57,14 +75,11 @@
 .application-card .line-card-copy { min-height: 132px; padding-block: 20px; }
 .application-card h3 { font-size: 20px; line-height: 32px; font-weight: 600; }
 .application-card p { font-size: 14px; line-height: 24px; }
-.line-applications-track { display: flex; gap: 28px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-inline: contain; padding-bottom: 8px; scrollbar-width: thin; scrollbar-color: #701100 #e8e8e8; }
+.line-applications-track { display: flex; gap: 28px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-inline: contain; scrollbar-width: none; cursor: grab; }
+.line-applications-track::-webkit-scrollbar { display: none; }
+.line-applications-track.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
 .line-applications-track .application-card { flex: 0 0 min(276px, calc(100% - 24px)); scroll-snap-align: start; }
 .line-applications-track:focus-visible { outline: 2px solid #701100; outline-offset: 4px; }
-.line-applications-controls { display: flex; justify-content: flex-end; gap: 12px; margin-top: 16px; }
-.line-applications-controls button { width: 44px; height: 44px; border: 1px solid #701100; border-radius: 50%; background: #fff; color: #701100; font-size: 22px; cursor: pointer; }
-.line-applications-controls button:disabled { opacity: .35; cursor: default; }
-.line-applications-controls button:not(:disabled):hover { background: #701100; color: #fff; }
-.line-applications-controls button:focus-visible { outline: 2px solid #701100; outline-offset: 3px; }
 .line-technologies { padding-block: 80px 40px; background: #701100; color: #fff; }
 .line-technologies .line-divider { filter: brightness(0) invert(1); }
 .line-tech-grid { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); width: calc(100% - 72px); max-width: 1368px; margin: 60px auto 0; }
@@ -77,6 +92,7 @@
 .line-tech-front > span:last-child { font-size: 12px; line-height: 20px; }
 .line-tech-back { position: absolute; inset: 0; padding: 12px; background: #ffffff22; border-radius: 12px; font-size: 10px; line-height: 20px; overflow-y: auto; pointer-events: none; }
 .line-tech-back p + p { margin-top: 20px; }
+.line-tech-back .line-tech-benefit { color: #ec8476; font-weight: 500; }
 .line-tech[open] { background: #d9d9d966; z-index: 3; }
 .line-tech[open] .line-tech-front { opacity: 0; }
 .line-tech[open] .line-tech-back { min-height: 256px; height: max-content; background: #8c706d; overflow: visible; }
@@ -86,7 +102,7 @@
 .line-print-intro > p { font-size: 16px; line-height: 32.4px; margin-top: 35px; }
 .line-cta { display: inline-flex; align-items: center; justify-content: center; gap: 16px; border: 2px solid currentColor; border-radius: 41px; padding: 10px 20px; min-height: 47px; font-size: 20px; font-weight: 500; line-height: 1.62; letter-spacing: 1px; text-align: center; text-transform: uppercase; }
 .line-print-intro .line-cta { margin-top: auto; width: 100%; font-size: 18px; }
-.line-cta-pending { cursor: default; }
+.line-cta:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 .line-print-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 20px; }
 .line-print-gallery img { width: 100%; height: 220px; object-fit: cover; border-radius: 20px; }
 .line-color-group { margin-top: 34px; }

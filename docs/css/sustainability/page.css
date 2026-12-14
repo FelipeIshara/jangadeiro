@@ -6,11 +6,10 @@
 .sustain-section { position: relative; overflow: hidden; scroll-margin-top: 110px; }
 .sustain-hero { height: 419px; background: #201c15; color: #fff; }
 .sustain-hero-photo, .sustain-pillars-photo { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Original photo: reproduce the Figma crop and approximate its exposure filters in CSS. */
+.sustain-hero-photo { object-position: 23.56% 75.64%; transform: scale(1.0763); transform-origin: 23.56% center; filter: brightness(.3755) contrast(1.0661) saturate(1.12); }
 .sustain-hero .sustain-shell { height: 100%; display: grid; place-items: center; padding-bottom: 91px; }
 .sustain-hero h1 { font-size: clamp(26px,3.141vw,45.23px); line-height: 1.353; font-weight: 600; letter-spacing: .02em; text-align: center; }
-.sustain-hero h1 a { color: inherit; text-decoration: none; }
-.sustain-hero h1 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 8px; }
-.sustain-hero h1 a:focus-visible { outline: 2px solid #fff; outline-offset: 12px; border-radius: 4px; }
 .sustain-row { padding-block: 80px; }
 .sustain-row .sustain-shell { display: grid; grid-template-columns: minmax(0,501fr) minmax(0,547fr); column-gap: clamp(48px,9.167vw,132px); align-items: start; }
 .sustain-copy { min-width: 0; }

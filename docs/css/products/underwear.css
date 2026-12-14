@@ -1,16 +1,14 @@
-.line-underwear { --line-hero-image: url("../../images/products/underwear/image1.jpg"); --line-contact-image: url("../../images/products/underwear/frame147.jpg"); }
-.line-underwear .line-hero-photo { background-position: center 25%; }
+.line-underwear { --line-hero-image: url("../../images/products/underwear/image1.jpg"); --line-hero-position-y: 10%; --line-contact-image: url("../../images/products/underwear/frame147.jpg"); }
 .line-underwear .line-contact { background-size: auto, 100% 100%; }
 .line-underwear .line-print-intro .line-divider { margin-bottom: 24px; }
 .line-underwear .line-print-intro > p { margin-top: 24px; }
 .line-underwear .line-print-intro .line-cta { margin-top: 48px; }
-.line-underwear .fiber-card h3, .line-underwear .weight-card h3 { font-size: 18px; line-height: 32px; font-weight: 600; }
 .line-underwear .fiber-card:nth-child(1) .line-card-photo > img { width: 103.42%; height: 294.739px; left: -1.58%; top: 0.0px; }
 .line-underwear .fiber-card:nth-child(2) .line-card-photo > img { width: 108.16%; height: 308.246px; left: -3.55%; top: 0.0px; }
 .line-underwear .fiber-card:nth-child(3) .line-card-photo > img { width: 105.26%; height: 299.981px; left: -2.63%; top: 0.0px; }
-.line-underwear .weight-card-0 .weight-photo > img { width: 101.88%; height: 517.018px; left: -0.95%; top: -32.173px; }
-.line-underwear .weight-card-1 .weight-photo > img { width: 102.54%; height: 520.397px; left: 0.18%; top: -24.077px; }
-.line-underwear .weight-card-2 .weight-photo > img { width: 101.48%; height: 514.976px; left: -0.06%; top: -33.651px; }
+.line-underwear .weight-card-0 .weight-photo-viewport > img { width: 101.88%; height: 517.018px; left: -0.95%; top: -32.173px; }
+.line-underwear .weight-card-1 .weight-photo-viewport > img { width: 102.54%; height: 520.397px; left: 0.18%; top: -24.077px; }
+.line-underwear .weight-card-2 .weight-photo-viewport > img { width: 101.48%; height: 514.976px; left: -0.06%; top: -33.651px; }
 .line-underwear .application-card-0 .application-photo > img { width: 100%; height: 361.618px; left: 0; top: -13.019px; }
 .line-underwear .application-card-1 .application-photo > img { width: 100%; height: 361.618px; left: 0; top: 0.0px; }
 .line-underwear .application-card-2 .application-photo > img { width: 100%; height: 361.618px; left: 0; top: 0.0px; }
