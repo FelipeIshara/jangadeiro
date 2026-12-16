@@ -3,7 +3,7 @@
     if (!main || !('IntersectionObserver' in window)) return;
 
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    const sections = [...main.querySelectorAll('[data-responsibility-reveal]')];
+    const groups = [...main.querySelectorAll('[data-responsibility-reveal]')];
     const timers = new Map();
     const settle = section => {
         clearTimeout(timers.get(section));
@@ -13,7 +13,7 @@
     const reveal = section => {
         if (section.classList.contains('is-revealed')) return;
         section.classList.add('is-revealed');
-        timers.set(section, setTimeout(() => settle(section), 1850));
+        timers.set(section, setTimeout(() => settle(section), 2150));
     };
     const observer = new IntersectionObserver(entries => {
         for (const entry of entries) {
@@ -21,15 +21,15 @@
             reveal(entry.target.closest('[data-responsibility-reveal]'));
             observer.unobserve(entry.target);
         }
-    }, { threshold: .1, rootMargin: '0px 0px -10% 0px' });
+    }, { threshold: .15, rootMargin: '0px 0px -15% 0px' });
     const finishAll = () => {
         observer.disconnect();
-        sections.forEach(section => { reveal(section); settle(section); });
+        groups.forEach(section => { reveal(section); settle(section); });
     };
 
     if (!reducedMotion.matches) {
         main.classList.add('has-responsibility-motion');
-        sections.forEach(section => observer.observe(section.querySelector('h1, h2')));
+        groups.forEach(group => observer.observe(group));
     }
     reducedMotion.addEventListener('change', event => {
         if (event.matches) finishAll();

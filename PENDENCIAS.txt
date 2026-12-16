@@ -118,6 +118,17 @@ registrando a decisão tomada. O README contém os frames e o histórico técnic
 
 4. VERIFICAÇÕES TÉCNICAS DEIXADAS PARA DEPOIS
 
+[ ] P21 - Nome do site nos resultados do Google.
+    O cliente deseja Jangadeiro Têxtil no lugar do domínio como nome do site.
+    A Home já possui esse título e recebeu og:site_name com o mesmo nome.
+    O usuário ainda não definiu o endereço público do novo site.
+    Após essa definição, incluir dados estruturados WebSite na Home, com
+    name Jangadeiro Têxtil e url da página inicial no domínio/subdomínio
+    definitivo. Não usar localhost ou um endereço temporário nessa marcação.
+    Depois da publicação, conferir o acesso do Google à Home e solicitar
+    novo rastreamento no Search Console. A escolha final do nome é do Google;
+    a marcação não garante alteração imediata do resultado já indexado.
+
 [ ] P18 - Sustentabilidade: conferir estado final de Mudanças Climáticas.
     O MCP bloqueou a consulta do nó 2451:1511 por limite do plano.
     O bloco foi implementado com texto, foto e dimensões do contexto inicial

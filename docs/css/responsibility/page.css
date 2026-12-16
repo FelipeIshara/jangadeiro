@@ -6,7 +6,11 @@
 
 .responsibility-main {
     --responsibility-red: #701100;
-    --responsibility-duration: 1.8s;
+    --responsibility-duration: 2.084s;
+    --responsibility-title-offset: -60px;
+    --responsibility-copy-offset: 90px;
+    --responsibility-image-distance: 260px;
+    --responsibility-divider-offset: 180px;
     background: #fff;
     color: #000;
 }
@@ -267,17 +271,60 @@
     min-height: 44px;
 }
 
-/* Content is visible by default; JavaScript enables entry effects. */
-.has-responsibility-motion [data-responsibility-reveal]:not(.is-revealed) .responsibility-reveal {
-    opacity: 0;
+/* Match Sustainability's separate title, copy, divider and image entrances. */
+.responsibility-upcycling .section-media,
+.responsibility-people .section-media {
+    --responsibility-image-direction: -1;
 }
 
-.has-responsibility-motion .is-revealed:not(.is-settled) .responsibility-reveal:not(.institutional-hero-title) {
-    animation: responsibility-entry var(--responsibility-duration) ease-out both;
+@media screen and (prefers-reduced-motion: no-preference) {
+    .has-responsibility-motion [data-responsibility-reveal]:not(.is-revealed) :is(.responsibility-heading, p, .responsibility-cleanchain, .institutional-hero-title),
+    .has-responsibility-motion [data-responsibility-reveal]:not(.is-revealed):is(.section-media, .responsibility-energy-gallery) {
+        opacity: 0;
+    }
+
+    .has-responsibility-motion [data-responsibility-reveal].is-revealed:not(.is-settled) :is(.responsibility-heading, p, .responsibility-cleanchain),
+    .has-responsibility-motion [data-responsibility-reveal].is-revealed:not(.is-settled):is(.section-media, .responsibility-energy-gallery) {
+        animation-duration: var(--responsibility-duration);
+        animation-timing-function: cubic-bezier(.25, .1, .25, 1);
+        animation-fill-mode: both;
+    }
+
+    .has-responsibility-motion .is-revealed:not(.is-settled) .responsibility-heading {
+        animation-name: responsibility-title-entry;
+    }
+
+    .has-responsibility-motion .is-revealed:not(.is-settled) p {
+        animation-name: responsibility-copy-entry;
+    }
+
+    .has-responsibility-motion [data-responsibility-reveal].is-revealed:not(.is-settled):is(.section-media, .responsibility-energy-gallery),
+    .has-responsibility-motion .is-revealed:not(.is-settled) .responsibility-cleanchain {
+        animation-name: responsibility-image-entry;
+    }
+
+    .has-responsibility-motion .is-revealed:not(.is-settled) .responsibility-heading h2::after {
+        animation: responsibility-divider-entry var(--responsibility-duration) cubic-bezier(.25, .1, .25, 1) both;
+    }
 }
 
-@keyframes responsibility-entry {
-    from { opacity: 0; transform: translateY(32px); }
+@keyframes responsibility-title-entry {
+    from { opacity: 0; transform: translateY(var(--responsibility-title-offset)); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes responsibility-copy-entry {
+    from { opacity: 0; transform: translateY(var(--responsibility-copy-offset)); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes responsibility-image-entry {
+    from { opacity: 0; transform: translateX(calc(var(--responsibility-image-distance) * var(--responsibility-image-direction, 1))); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes responsibility-divider-entry {
+    from { opacity: 0; transform: translateX(var(--responsibility-divider-offset)); }
     to { opacity: 1; transform: none; }
 }
 
@@ -319,6 +366,13 @@
 }
 
 @media (max-width: 760px) {
+    .responsibility-main {
+        --responsibility-title-offset: -40px;
+        --responsibility-copy-offset: 60px;
+        --responsibility-image-distance: min(24vw, 120px);
+        --responsibility-divider-offset: 96px;
+    }
+
     .responsibility-shell { width: calc(100% - 40px); }
     .responsibility-hero { height: 320px; }
     .responsibility-hero-photo-facade { top: auto; height: 160%; object-position: 35% bottom; }
@@ -331,18 +385,4 @@
     .responsibility-cleanchain { margin-top: 24px; }
     .responsibility-energy-gallery { gap: 16px; }
     .responsibility-energy-gallery figcaption { font-size: 13px; line-height: 20px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .has-responsibility-motion [data-responsibility-reveal] .responsibility-reveal {
-        opacity: 1;
-        animation: none;
-    }
-}
-
-@media print {
-    .has-responsibility-motion [data-responsibility-reveal] .responsibility-reveal {
-        opacity: 1;
-        animation: none;
-    }
 }

@@ -112,6 +112,7 @@
 .line-applications-position { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .line-technologies { padding-block: 80px 40px; background: #701100; color: #fff; }
 .line-technologies .line-divider { filter: brightness(0) invert(1); }
+.line-tech-hint { display: none; }
 .line-tech-grid { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); width: calc(100% - 72px); max-width: 1368px; margin: 60px auto 0; }
 .line-tech { position: relative; min-width: 0; border-radius: 12px; transition: background .3s; }
 .line-tech summary { list-style: none; cursor: pointer; border-radius: inherit; }
@@ -175,6 +176,10 @@
  .line-grid { gap: 28px; }
  .line-tech-grid { width: calc(100% - 40px); grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 32px; }
  .line-technologies { padding-block: 40px; }
+ .line-technologies > .line-shell { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 20px 12px; align-items: center; }
+ .line-technologies .line-heading { grid-column: 1 / -1; }
+ .line-technologies .line-divider { width: 48px; margin: 0; }
+ .line-tech-hint { display: block; margin: 0; color: #fff; font-size: 14px; line-height: 22px; }
  .line-tech-back { font-size: 12px; line-height: 21px; }
  .line-tech-front { min-height: 220px; padding: 24px 10px 20px; gap: 14px; }
  .line-tech[open] .line-tech-front { opacity: 1; min-height: 44px; padding: 12px; gap: 0; }
