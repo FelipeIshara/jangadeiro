@@ -4,7 +4,7 @@
 .sustain-main *, .sustain-main *::before, .sustain-main *::after { box-sizing: border-box; }
 .sustain-shell { position: relative; width: calc(100% - 2 * clamp(24px,9.0278vw,130px)); max-width: 1180px; margin-inline: auto; }
 .sustain-section { position: relative; overflow: hidden; scroll-margin-top: 110px; }
-.sustain-hero { height: 419px; background: #201c15; color: #fff; }
+.sustain-hero { height: 480px; background: #201c15; color: #fff; }
 .sustain-hero-photo, .sustain-pillars-photo { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
 /* Keep the original exposure treatment; desktop uses cover without the extra zoom. */
 .sustain-hero-photo { object-position: 23.56% 75.64%; filter: brightness(.3755) contrast(1.0661) saturate(1.12); }
@@ -41,13 +41,11 @@
 .sustain-topic p { margin-top: 20px; text-align: center; letter-spacing: .01em; }
 /* Progressive enhancement: essential content remains visible without scripting. */
 .has-sustain-motion [data-reveal]:not(.is-revealed) :is(.sustain-animate-title,.sustain-animate-copy,.sustain-animate-image,.sustain-animate-divider) { opacity: 0; }
-.has-sustain-motion .is-revealed:not(.is-settled) .sustain-animate-title { animation: sustain-title var(--sustain-duration) cubic-bezier(.25,.1,.25,1) both; }
+.has-sustain-motion .is-revealed:not(.is-settled) .sustain-animate-title:not(.institutional-hero-title) { animation: sustain-title var(--sustain-duration) cubic-bezier(.25,.1,.25,1) both; }
 .has-sustain-motion .is-revealed:not(.is-settled) .sustain-animate-copy { animation: sustain-copy var(--sustain-duration) cubic-bezier(.25,.1,.25,1) both; }
 .has-sustain-motion .is-revealed:not(.is-settled) .sustain-animate-image { animation: sustain-image var(--sustain-duration) cubic-bezier(.25,.1,.25,1) both; }
 .has-sustain-motion .is-revealed:not(.is-settled) .sustain-animate-divider { animation: sustain-divider var(--sustain-duration) cubic-bezier(.25,.1,.25,1) both; }
 .sustain-image-left { --sustain-image-offset: -260px; }
-.sustain-hero { --sustain-duration: 1.917s; }
-.sustain-hero .sustain-animate-title { --sustain-title-offset: 200px; }
 @keyframes sustain-title { from { opacity: 0; transform: translateY(var(--sustain-title-offset,-60px)); } to { opacity: 1; transform: none; } }
 @keyframes sustain-copy { from { opacity: 0; transform: translateY(90px); } to { opacity: 1; transform: none; } }
 @keyframes sustain-image { from { opacity: 0; transform: translateX(var(--sustain-image-offset,260px)); } to { opacity: 1; transform: none; } }

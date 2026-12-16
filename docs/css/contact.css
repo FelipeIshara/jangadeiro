@@ -163,13 +163,14 @@
     transition-timing-function: ease-in;
 }
 
-.contact-phone {
+.contact-card .contact-phone {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
     min-height: 44px;
     color: #d1412c;
+    margin: 0;
     font-size: 16px;
     font-weight: 500;
     line-height: 24px;
@@ -186,10 +187,7 @@
     height: 33px;
 }
 
-.contact-phone:hover { color: #701100; text-decoration: underline; text-underline-offset: 4px; }
-
-.contact-whatsapp:focus-visible,
-.contact-phone:focus-visible { outline: 3px solid #701100; outline-offset: 5px; }
+.contact-whatsapp:focus-visible { outline: 3px solid #701100; outline-offset: 5px; }
 
 .contact-support {
     margin-top: auto;
@@ -257,7 +255,7 @@
     .contact-card-content { min-height: 0; max-width: 320px; }
     .contact-card p { font-size: 16px; line-height: 28px; }
     .contact-whatsapp { background: #701100; }
-    .contact-phone { color: #701100; }
+    .contact-card .contact-phone { color: #701100; }
     .contact-support { padding: 28px 20px; }
     .contact-support-inner { gap: 20px; }
     .contact-support p { font-size: 14px; line-height: 24px; }
@@ -266,7 +264,7 @@
 @media (prefers-contrast: more) {
     .contact-card { background: #e1dfda; }
     .contact-whatsapp { background: #701100; }
-    .contact-phone { color: #701100; }
+    .contact-card .contact-phone { color: #701100; }
 }
 
 @media (prefers-reduced-motion: reduce) {

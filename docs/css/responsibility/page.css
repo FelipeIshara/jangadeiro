@@ -31,24 +31,20 @@
 }
 
 .responsibility-hero {
-    container-type: inline-size;
-    --responsibility-hero-height: 419px;
     display: grid;
     place-items: center;
-    height: 419px;
+    height: 480px;
     background: #29251e;
     color: #fff;
 }
 
 .responsibility-hero-photo {
-    /* Keep the top of the worker's head near 24px as the cover crop changes. */
-    --responsibility-photo-render-height: max(var(--responsibility-hero-height), calc(100cqw * 2731 / 4096));
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center clamp(calc(var(--responsibility-hero-height) - var(--responsibility-photo-render-height)), calc(24px - var(--responsibility-photo-render-height) * .24), 0px);
+    object-position: center 75%;
 }
 
 .responsibility-hero-photo-facade { object-position: center 85%; }
@@ -276,7 +272,7 @@
     opacity: 0;
 }
 
-.has-responsibility-motion .is-revealed:not(.is-settled) .responsibility-reveal {
+.has-responsibility-motion .is-revealed:not(.is-settled) .responsibility-reveal:not(.institutional-hero-title) {
     animation: responsibility-entry var(--responsibility-duration) ease-out both;
 }
 
@@ -324,7 +320,7 @@
 
 @media (max-width: 760px) {
     .responsibility-shell { width: calc(100% - 40px); }
-    .responsibility-hero { height: 320px; --responsibility-hero-height: 320px; }
+    .responsibility-hero { height: 320px; }
     .responsibility-hero-photo-facade { top: auto; height: 160%; object-position: 35% bottom; }
     .responsibility-heading { grid-template-columns: 44px minmax(0, 1fr); }
     .responsibility-heading > img { width: 44px; height: 44px; }
