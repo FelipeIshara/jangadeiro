@@ -78,24 +78,24 @@
 .application-card .line-card-copy { min-height: 132px; padding-block: 20px; }
 .application-card h3 { font-size: 20px; line-height: 32px; font-weight: 600; }
 .application-card p { font-size: 14px; line-height: 24px; }
-.line-applications-track { --application-card-width: 276px; --application-gap: 28px; container: line-applications / inline-size; }
+:is(.line-applications-track, .line-materials-track) { --application-card-width: 276px; --application-gap: 28px; container: line-applications / inline-size; }
 .line-applications-track { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, min(100%, var(--application-card-width)))); justify-content: center; gap: var(--application-gap); }
-.line-applications-track.is-carousel { display: flex; justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-inline: contain; scrollbar-width: none; }
-.line-applications-track::-webkit-scrollbar { display: none; }
-.line-applications-track.is-scrollable { cursor: grab; }
-.line-applications-track.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
-.line-applications-track.is-carousel > .application-card { flex: 0 0 100%; scroll-snap-align: none; scroll-snap-stop: always; }
-.line-applications-track.is-carousel > .application-card.is-application-stop { scroll-snap-align: start; }
+:is(.line-applications-track, .line-materials-track).is-carousel { display: flex; justify-content: flex-start; gap: var(--application-gap); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-inline: contain; scrollbar-width: none; }
+:is(.line-applications-track, .line-materials-track)::-webkit-scrollbar { display: none; }
+:is(.line-applications-track, .line-materials-track).is-scrollable { cursor: grab; }
+:is(.line-applications-track, .line-materials-track).is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+:is(.line-applications-track, .line-materials-track).is-carousel > .line-card { flex: 0 0 100%; scroll-snap-align: none; scroll-snap-stop: always; }
+:is(.line-applications-track, .line-materials-track).is-carousel > .line-card.is-carousel-stop { scroll-snap-align: start; }
 @container line-applications (min-width: 580px) {
- .line-applications-track.is-carousel > .application-card { flex-basis: calc((100cqw - var(--application-gap)) / 2); }
+ :is(.line-applications-track, .line-materials-track).is-carousel > .line-card { flex-basis: calc((100cqw - var(--application-gap)) / 2); }
 }
 @container line-applications (min-width: 884px) {
- .line-applications-track.is-carousel > .application-card { flex-basis: calc((100cqw - 2 * var(--application-gap)) / 3); }
+ :is(.line-applications-track, .line-materials-track).is-carousel > .line-card { flex-basis: calc((100cqw - 2 * var(--application-gap)) / 3); }
 }
 @container line-applications (min-width: 1188px) {
- .line-applications-track.is-carousel > .application-card { flex-basis: calc((100cqw - 3 * var(--application-gap)) / 4); }
+ .line-applications-track.is-carousel > .line-card { flex-basis: calc((100cqw - 3 * var(--application-gap)) / 4); }
 }
-.line-applications-track:focus-visible { outline: 2px solid #701100; outline-offset: 4px; }
+:is(.line-applications-track, .line-materials-track):focus-visible { outline: 2px solid #701100; outline-offset: 4px; }
 .line-applications-controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 24px; }
 .line-applications-controls[hidden] { display: none; }
 .line-applications-arrow { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid #70110055; border-radius: 50%; color: #701100; background: transparent; cursor: pointer; transition: background-color .15s, color .15s, border-color .15s; }

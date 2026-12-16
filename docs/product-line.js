@@ -71,17 +71,19 @@ document.querySelectorAll('.line-tech').forEach(details => {
     });
 });
 
-document.querySelectorAll('.line-applications').forEach(section => {
-    const track = section.querySelector('.line-applications-track');
+document.querySelectorAll('.line-applications, .line-fibers, .line-weights').forEach(section => {
+    const track = section.querySelector('.line-applications-track, .line-materials-track');
     if (!track) return;
-    const cards = [...track.querySelectorAll('.application-card')];
+    const cards = [...track.querySelectorAll(':scope > .line-card')];
     if (!cards.length) return;
+    const sectionLabel = section.querySelector('.line-heading').textContent.trim();
+    const itemLabel = sectionLabel.toLocaleLowerCase('pt-BR');
 
     // Advance a full visible range; overlap only the final range to keep it full.
     const controls = document.createElement('div');
     controls.className = 'line-applications-controls';
     controls.setAttribute('role', 'group');
-    controls.setAttribute('aria-label', 'Navegação das aplicações');
+    controls.setAttribute('aria-label', 'Navegação de ' + sectionLabel);
     controls.innerHTML = `
         <button class="line-applications-arrow" type="button" aria-label="Aplicações anteriores">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
@@ -94,6 +96,9 @@ document.querySelectorAll('.line-applications').forEach(section => {
     const [previous, next] = controls.querySelectorAll('.line-applications-arrow');
     const position = controls.querySelector('.line-applications-position');
     const dots = controls.querySelector('.line-applications-dots');
+    previous.setAttribute('aria-label', sectionLabel + ' anteriores');
+    next.setAttribute('aria-label', 'Próximas ' + itemLabel);
+    dots.setAttribute('aria-label', 'Posições de ' + itemLabel);
     [previous, next].forEach(button => button.setAttribute('aria-controls', track.id));
     track.after(controls);
     track.classList.add('is-carousel');
@@ -106,7 +111,7 @@ document.querySelectorAll('.line-applications').forEach(section => {
     const updateControls = () => {
         previous.disabled = startIndex === 0;
         next.disabled = startIndex === lastIndex;
-        const label = 'Aplicações ' + (startIndex + 1) + ' a ' + (startIndex + visibleCount) + ' de ' + cards.length;
+        const label = sectionLabel + ' ' + (startIndex + 1) + ' a ' + (startIndex + visibleCount) + ' de ' + cards.length;
         if (position.textContent !== label) position.textContent = label;
         const stopsKey = stops.join(',');
         if (renderedStops !== stopsKey) {
@@ -116,7 +121,7 @@ document.querySelectorAll('.line-applications').forEach(section => {
                 const dot = document.createElement('button');
                 dot.type = 'button';
                 dot.className = 'line-applications-dot';
-                dot.setAttribute('aria-label', 'Mostrar aplicações ' + (index + 1) + ' a ' + (index + visibleCount));
+                dot.setAttribute('aria-label', 'Mostrar ' + itemLabel + ' ' + (index + 1) + ' a ' + (index + visibleCount));
                 dot.setAttribute('aria-controls', track.id);
                 dot.addEventListener('click', () => goTo(index));
                 fragment.append(dot);
@@ -130,6 +135,7 @@ document.querySelectorAll('.line-applications').forEach(section => {
         });
         cards.forEach((card, index) => {
             const inactive = index < startIndex || index >= startIndex + visibleCount;
+            if (inactive) card.querySelectorAll('details[open]').forEach(details => { details.open = false; });
             if (card.inert !== inactive) card.inert = inactive;
             if (card.getAttribute('aria-hidden') !== String(inactive)) card.setAttribute('aria-hidden', String(inactive));
         });
@@ -151,7 +157,7 @@ document.querySelectorAll('.line-applications').forEach(section => {
         stops = [];
         for (let index = 0; index < lastIndex; index += visibleCount) stops.push(index);
         stops.push(lastIndex);
-        cards.forEach((card, index) => card.classList.toggle('is-application-stop', stops.includes(index)));
+        cards.forEach((card, index) => card.classList.toggle('is-carousel-stop', stops.includes(index)));
         startIndex = nearestStop(Math.min(startIndex, lastIndex));
         controls.hidden = lastIndex === 0;
         track.tabIndex = lastIndex > 0 ? 0 : -1;
@@ -181,21 +187,25 @@ document.querySelectorAll('.line-applications').forEach(section => {
     track.addEventListener('scrollend', () => { destination = null; syncScroll(); });
     track.addEventListener('touchstart', () => { destination = null; }, { passive: true });
     track.addEventListener('wheel', () => { destination = null; }, { passive: true });
-    let drag = null;
+    let drag = null, suppressClick = false;
     const endDrag = event => {
         if (!drag || event.pointerId !== drag.id) return;
         const wasDragging = drag.active;
+        suppressClick = wasDragging;
         drag = null;
         track.classList.remove('is-dragging');
         if (track.hasPointerCapture(event.pointerId)) track.releasePointerCapture(event.pointerId);
         if (wasDragging) goTo(track.scrollLeft / step);
     };
     track.addEventListener('pointerdown', event => {
+        suppressClick = false;
         if (event.pointerType !== 'mouse' || event.button !== 0 || track.scrollWidth <= track.clientWidth) return;
         destination = null;
         // Prevent the browser's image drag from taking over the carousel gesture.
-        event.preventDefault();
-        track.focus({ preventScroll: true });
+        if (!event.target.closest('summary, a, button, input, select, textarea')) {
+            event.preventDefault();
+            track.focus({ preventScroll: true });
+        }
         drag = { id: event.pointerId, x: event.clientX, y: event.clientY, left: track.scrollLeft, active: false };
     });
     track.addEventListener('pointermove', event => {
@@ -216,6 +226,12 @@ document.querySelectorAll('.line-applications').forEach(section => {
     track.addEventListener('lostpointercapture', endDrag);
     track.addEventListener('pointerleave', event => { if (drag && !drag.active) endDrag(event); });
     track.addEventListener('dragstart', event => event.preventDefault());
+    track.addEventListener('click', event => {
+        if (!suppressClick) return;
+        suppressClick = false;
+        event.preventDefault();
+        event.stopPropagation();
+    }, true);
     track.addEventListener('keydown', event => {
         if (event.target !== track || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
         event.preventDefault();

@@ -299,3 +299,48 @@ if (workWithForm) {
         }
     });
 }
+
+// Shared return-to-top control: keep the current route, query and fragment.
+const initBackToTop = () => {
+    if (document.querySelector('.back-to-top')) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'back-to-top';
+    button.hidden = true;
+    button.setAttribute('aria-label', 'Voltar ao topo');
+    button.title = 'Voltar ao topo';
+    button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>';
+    document.body.append(button);
+
+    const focusTop = () => {
+        const target = document.querySelector('.site-header .logo a, .site-header a');
+        target?.focus({ preventScroll: true });
+    };
+    const updateVisibility = () => {
+        const hidden = window.scrollY <= 0;
+        if (hidden && document.activeElement === button) focusTop();
+        if (button.hidden !== hidden) button.hidden = hidden;
+    };
+    let scrollFrame = null;
+    window.addEventListener('scroll', () => {
+        if (scrollFrame !== null) return;
+        scrollFrame = requestAnimationFrame(() => {
+            updateVisibility();
+            scrollFrame = null;
+        });
+    }, { passive: true });
+    window.addEventListener('pageshow', updateVisibility);
+    button.addEventListener('click', () => {
+        focusTop();
+        window.scrollTo({
+            top: 0,
+            behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+        });
+    });
+    updateVisibility();
+};
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initBackToTop, { once: true });
+} else {
+    initBackToTop();
+}

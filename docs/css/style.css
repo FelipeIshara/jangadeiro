@@ -221,3 +221,34 @@ h2 {
     }
 
 }
+
+/* Shared floating navigation control, available on every public page. */
+.back-to-top {
+    position: fixed;
+    right: calc(clamp(16px, 2.2vw, 32px) + env(safe-area-inset-right, 0px));
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    z-index: 90;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    box-sizing: border-box;
+    padding: 0;
+    border: 1px solid #70110055;
+    border-radius: 50%;
+    color: #701100;
+    background: #fffffff2;
+    box-shadow: 0 3px 14px #00000014;
+    cursor: pointer;
+    transition: background-color .15s, color .15s, border-color .15s;
+}
+.back-to-top[hidden] { display: none; }
+.back-to-top svg { display: block; width: 22px; height: 22px; }
+.back-to-top:hover { background: #701100; border-color: #701100; color: #fff; }
+.back-to-top:focus-visible { outline: 2px solid #701100; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+    .back-to-top { transition: none; }
+}
+@media print {
+    .back-to-top { display: none; }
+}

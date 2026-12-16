@@ -139,8 +139,9 @@ registrando a decisão tomada. O README contém os frames e o histórico técnic
     demais devem ser não interativos ou receber atendimento; revisar a
     navegação por teclado junto dessa decisão. A borda preta já foi corrigida.
     RN, RJ, RS e GO foram ativados em 13/12, somando oito estados com contato.
-    RN usa Nordeste; RJ/RS usam Sul e Sudeste; GO usa o mesmo contato de Sul e
-    Sudeste por definição expressa do usuário. Os demais não foram ativados.
+    RN e GO usam Nordeste, (85) 4009-3196; RJ/RS usam Sul e Sudeste.
+    GO foi atualizado em 16/12/2026 por solicitação do usuário, substituindo
+    a associação anterior a Sul/Sudeste. Os demais não foram ativados.
 
 [ ] P15 - Formulário antes da publicação.
     Validar em ambiente adequado SMTP, remetente/destinatário, Turnstile,
