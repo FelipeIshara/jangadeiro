@@ -18,14 +18,17 @@
 .story-photo { margin: 0; height: 267px; border-radius: 20px; overflow: hidden; --story-photo-offset: 360px; }
 .story-image-left .story-photo { --story-photo-offset: -360px; }
 .story-photo > img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.story-chapter-1 .story-photo { height: 299px; }
+.story-chapter-1 .story-photo { height: 299px; --story-photo-ratio: 635 / 299; }
+.story-chapter-2 .story-photo { --story-photo-width: 667px; --story-photo-ratio: 667 / 267; }
+.story-chapter-3 .story-photo { --story-photo-width: 639px; --story-photo-ratio: 639 / 267; }
+.story-chapter-4 .story-photo { --story-photo-width: 653px; --story-photo-ratio: 653 / 267; }
 .story-chapter-4 .story-shell { grid-template-columns: minmax(0,393fr) minmax(0,653fr); column-gap: clamp(60px,9.306vw,134px); }
 .story-intro .story-shell { grid-template-columns: minmax(0,315fr) minmax(0,865fr); align-items: center; }
 .story-intro { padding-bottom: 72px; }
 .story-intro .story-copy { min-height: 266px; }
 .story-intro h1 { position: relative; top: -12px; }
 .story-intro .story-copy p { max-width: 228px; margin-top: 6px; }
-.story-intro .story-photo { height: 250px; border-radius: 12px; }
+.story-intro .story-photo { height: 250px; border-radius: 12px; --story-photo-width: 865px; --story-photo-ratio: 865 / 250; }
 .story-art { position: absolute; pointer-events: none; z-index: 0; left: 50%; top: 0; width: 1440px; height: 100%; margin-left: -720px; transform-origin: 50% 0; transform: scaleX(var(--story-x,1)) scaleY(var(--story-y,1)); }
 .story-line-piece { position: absolute; display: block; }
 .story-line-piece > img { display: block; max-width: none; }
@@ -86,9 +89,9 @@
  .story-copy p { margin-top: 16px; line-height: 30px; }
  .story-year { position: relative; line-height: 40px; }
  .story-year::before { content: ""; position: absolute; left: -37px; top: 13px; width: 13px; height: 13px; background: var(--story-accent); border: 3px solid #fff; border-radius: 50%; outline: 1.5px solid var(--story-accent); }
- .story-photo, .story-chapter-1 .story-photo, .story-intro .story-photo { height: auto; aspect-ratio: 635 / 299; --story-photo-offset: 30px; }
+ /* Match the reference photo slots instead of enlarging low-resolution sources to a full tablet row. */
+ .story-photo, .story-chapter-1 .story-photo, .story-intro .story-photo { width: 100%; max-width: var(--story-photo-width, 635px); margin-inline: auto; height: auto; aspect-ratio: var(--story-photo-ratio, 635 / 267); --story-photo-offset: 30px; }
  .story-image-left .story-photo { --story-photo-offset: -30px; }
- .story-intro .story-photo { aspect-ratio: 865 / 250; }
  .has-story-motion .story-chapter:not(.is-revealed)::before { transform: scaleY(0); }
  .has-story-motion .is-revealed:not(.is-settled)::before { animation: story-mobile-line var(--story-duration) linear both; }
 }

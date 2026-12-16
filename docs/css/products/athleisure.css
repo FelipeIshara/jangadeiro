@@ -1,16 +1,15 @@
-.line-athleisure { --line-hero-image: url("../../images/products/athleisure/image1.jpg"); --line-hero-position-y: 15%; --line-hero-image-ratio: 1.76904; --line-hero-focus-x: .79; --line-contact-image: url("../../images/products/athleisure/container.jpg"); }
-.line-athleisure .line-hero-rule { background: #d1412c; }
+.line-athleisure { --line-hero-image: url("../../images/products/athleisure/image1.jpg"); --line-hero-image-ratio: 1.76904; --line-hero-focus-x: .79; --line-hero-head-top: .14; --line-contact-image: url("../../images/products/athleisure/container.jpg"); }
 .line-athleisure .application-card .line-card-copy { min-height: 108px; }
 .line-athleisure .application-card .line-card-copy p { white-space: normal; }
 .line-athleisure .weight-card-0 .weight-photo-viewport > img { width: 101.32%; height: 514.202px; left: -1.36%; top: -0.141px; }
 .line-athleisure .weight-card-1 .weight-photo-viewport > img { width: 120.99%; height: 614.029px; left: -10.28%; top: -40.973px; }
 .line-athleisure .weight-card-2 .weight-photo-viewport > img { width: 102.19%; height: 518.566px; left: -0.87%; top: -24.781px; }
-.line-athleisure .application-card-0 .application-photo > img { width: 116.06%; height: 419.686px; left: -8.03%; top: -76.712px; }
-.line-athleisure .application-card-1 .application-photo > img { width: 110.37%; height: 399.081px; left: -5.18%; top: -53.074px; }
-.line-athleisure .application-card-2 .application-photo > img { width: 105.37%; height: 381.018px; left: -3.49%; top: -36.617px; }
-.line-athleisure .application-card-3 .application-photo > img { width: 108.23%; height: 391.365px; left: -2.26%; top: -40.363px; }
-.line-athleisure .application-card-4 .application-photo > img { width: 112.83%; height: 408.001px; left: -5.3%; top: -57.98px; }
-.line-athleisure .application-card-5 .application-photo > img { width: 100%; height: 361.617px; left: -0.11%; top: -6.512px; }
+.line-athleisure .application-card-0 .application-photo > img { width: 116.06%; height: calc(419.686 * 100cqw / 274); left: -8.03%; top: calc(-76.712 * 100cqw / 274); }
+.line-athleisure .application-card-1 .application-photo > img { width: 110.37%; height: calc(399.081 * 100cqw / 274); left: -5.18%; top: calc(-53.074 * 100cqw / 274); }
+.line-athleisure .application-card-2 .application-photo > img { width: 105.37%; height: calc(381.018 * 100cqw / 274); left: -3.49%; top: calc(-36.617 * 100cqw / 274); }
+.line-athleisure .application-card-3 .application-photo > img { width: 108.23%; height: calc(391.365 * 100cqw / 274); left: -2.26%; top: calc(-40.363 * 100cqw / 274); }
+.line-athleisure .application-card-4 .application-photo > img { width: 112.83%; height: calc(408.001 * 100cqw / 274); left: -5.3%; top: calc(-57.98 * 100cqw / 274); }
+.line-athleisure .application-card-5 .application-photo > img { width: 100%; height: calc(361.617 * 100cqw / 274); left: -0.11%; top: calc(-6.512 * 100cqw / 274); }
 .line-athleisure .line-color-palette { display: grid; grid-template-columns: repeat(6,40px); gap: 10px; }
 .line-athleisure .line-color-palette li { width: 40px; height: 40px; border-radius: 4px; }
 .line-athleisure .swatch-4c0610 { background: #4c0610; }

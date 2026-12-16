@@ -1,7 +1,15 @@
 // Reveal once when the hero is visible, including initial page load.
 document.querySelectorAll('.line-hero').forEach(hero => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-    hero.classList.add('is-hero-ready');
+    hero.classList.add('is-hero-ready', 'is-hero-animating');
+    const releaseHeroLayers = event => {
+        if (event.target !== hero.querySelector('.line-hero-photo') || event.animationName !== 'line-hero-image') return;
+        hero.classList.remove('is-hero-animating');
+        hero.removeEventListener('animationend', releaseHeroLayers);
+        hero.removeEventListener('animationcancel', releaseHeroLayers);
+    };
+    hero.addEventListener('animationend', releaseHeroLayers);
+    hero.addEventListener('animationcancel', releaseHeroLayers);
     const observer = new IntersectionObserver(entries => {
         if (!entries.some(entry => entry.isIntersecting)) return;
         hero.classList.add('is-hero-visible');
@@ -66,23 +74,128 @@ document.querySelectorAll('.line-tech').forEach(details => {
 document.querySelectorAll('.line-applications').forEach(section => {
     const track = section.querySelector('.line-applications-track');
     if (!track) return;
-    const move = direction => {
-        const card = track.firstElementChild;
-        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-        const step = card.getBoundingClientRect().width + gap;
-        const visible = Math.max(1, Math.floor((track.clientWidth + gap) / step));
-        track.scrollBy({ left: direction * step * visible,
-            behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    const cards = [...track.querySelectorAll('.application-card')];
+    if (!cards.length) return;
+
+    // Advance a full visible range; overlap only the final range to keep it full.
+    const controls = document.createElement('div');
+    controls.className = 'line-applications-controls';
+    controls.setAttribute('role', 'group');
+    controls.setAttribute('aria-label', 'Navegação das aplicações');
+    controls.innerHTML = `
+        <button class="line-applications-arrow" type="button" aria-label="Aplicações anteriores">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+        </button>
+        <div class="line-applications-dots" role="group" aria-label="Posições das aplicações"></div>
+        <span class="line-applications-position" role="status" aria-live="polite" aria-atomic="true"></span>
+        <button class="line-applications-arrow" type="button" aria-label="Próximas aplicações">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </button>`;
+    const [previous, next] = controls.querySelectorAll('.line-applications-arrow');
+    const position = controls.querySelector('.line-applications-position');
+    const dots = controls.querySelector('.line-applications-dots');
+    [previous, next].forEach(button => button.setAttribute('aria-controls', track.id));
+    track.after(controls);
+    track.classList.add('is-carousel');
+    track.setAttribute('aria-roledescription', 'carrossel');
+
+    let visibleCount = 1, startIndex = 0, lastIndex = 0, width = 0, step = 0;
+    let scrollFrame = null, destination = null, stops = [0], renderedStops = '';
+    const nearestStop = index => stops.reduce((closest, stop) =>
+        Math.abs(stop - index) < Math.abs(closest - index) ? stop : closest, stops[0]);
+    const updateControls = () => {
+        previous.disabled = startIndex === 0;
+        next.disabled = startIndex === lastIndex;
+        const label = 'Aplicações ' + (startIndex + 1) + ' a ' + (startIndex + visibleCount) + ' de ' + cards.length;
+        if (position.textContent !== label) position.textContent = label;
+        const stopsKey = stops.join(',');
+        if (renderedStops !== stopsKey) {
+            renderedStops = stopsKey;
+            const fragment = document.createDocumentFragment();
+            for (const index of stops) {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = 'line-applications-dot';
+                dot.setAttribute('aria-label', 'Mostrar aplicações ' + (index + 1) + ' a ' + (index + visibleCount));
+                dot.setAttribute('aria-controls', track.id);
+                dot.addEventListener('click', () => goTo(index));
+                fragment.append(dot);
+            }
+            dots.replaceChildren(fragment);
+        }
+        [...dots.children].forEach((dot, index) => {
+            if (stops[index] === startIndex) {
+                if (dot.getAttribute('aria-current') !== 'true') dot.setAttribute('aria-current', 'true');
+            } else if (dot.hasAttribute('aria-current')) dot.removeAttribute('aria-current');
+        });
+        cards.forEach((card, index) => {
+            const inactive = index < startIndex || index >= startIndex + visibleCount;
+            if (card.inert !== inactive) card.inert = inactive;
+            if (card.getAttribute('aria-hidden') !== String(inactive)) card.setAttribute('aria-hidden', String(inactive));
+        });
     };
+    const goTo = (index, behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth') => {
+        destination = nearestStop(Math.max(0, Math.min(lastIndex, index)));
+        track.scrollTo({ left: destination * step, behavior });
+    };
+    const layout = () => {
+        const nextWidth = track.getBoundingClientRect().width;
+        if (!nextWidth || Math.abs(nextWidth - width) < .1) return;
+        width = nextWidth;
+        const styles = getComputedStyle(track);
+        const cardWidth = parseFloat(styles.getPropertyValue('--application-card-width'));
+        const gap = parseFloat(styles.getPropertyValue('--application-gap'));
+        visibleCount = Math.max(1, Math.min(cards.length, Math.floor((width + gap) / (cardWidth + gap))));
+        step = (width - gap * (visibleCount - 1)) / visibleCount + gap;
+        lastIndex = Math.max(0, cards.length - visibleCount);
+        stops = [];
+        for (let index = 0; index < lastIndex; index += visibleCount) stops.push(index);
+        stops.push(lastIndex);
+        cards.forEach((card, index) => card.classList.toggle('is-application-stop', stops.includes(index)));
+        startIndex = nearestStop(Math.min(startIndex, lastIndex));
+        controls.hidden = lastIndex === 0;
+        track.tabIndex = lastIndex > 0 ? 0 : -1;
+        track.classList.toggle('is-scrollable', lastIndex > 0);
+        goTo(startIndex, 'instant');
+        updateControls();
+    };
+    const move = direction => {
+        const current = stops.indexOf(destination ?? startIndex);
+        const target = Math.max(0, Math.min(stops.length - 1, current + direction));
+        goTo(stops[target]);
+    };
+    previous.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+    const syncScroll = () => {
+        startIndex = nearestStop(track.scrollLeft / step);
+        if (destination !== null && Math.abs(track.scrollLeft - destination * step) < 1) destination = null;
+        updateControls();
+    };
+    track.addEventListener('scroll', () => {
+        if (scrollFrame !== null) return;
+        scrollFrame = requestAnimationFrame(() => {
+            syncScroll();
+            scrollFrame = null;
+        });
+    }, { passive: true });
+    track.addEventListener('scrollend', () => { destination = null; syncScroll(); });
+    track.addEventListener('touchstart', () => { destination = null; }, { passive: true });
+    track.addEventListener('wheel', () => { destination = null; }, { passive: true });
     let drag = null;
     const endDrag = event => {
         if (!drag || event.pointerId !== drag.id) return;
+        const wasDragging = drag.active;
         drag = null;
         track.classList.remove('is-dragging');
         if (track.hasPointerCapture(event.pointerId)) track.releasePointerCapture(event.pointerId);
+        if (wasDragging) goTo(track.scrollLeft / step);
     };
     track.addEventListener('pointerdown', event => {
         if (event.pointerType !== 'mouse' || event.button !== 0 || track.scrollWidth <= track.clientWidth) return;
+        destination = null;
+        // Prevent the browser's image drag from taking over the carousel gesture.
+        event.preventDefault();
+        track.focus({ preventScroll: true });
         drag = { id: event.pointerId, x: event.clientX, y: event.clientY, left: track.scrollLeft, active: false };
     });
     track.addEventListener('pointermove', event => {
@@ -106,8 +219,11 @@ document.querySelectorAll('.line-applications').forEach(section => {
     track.addEventListener('keydown', event => {
         if (event.target !== track || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
         event.preventDefault();
-        if (event.key === 'Home') track.scrollLeft = 0;
-        else if (event.key === 'End') track.scrollLeft = track.scrollWidth;
+        if (event.key === 'Home') goTo(0);
+        else if (event.key === 'End') goTo(lastIndex);
         else move(event.key === 'ArrowRight' ? 1 : -1);
     });
+    layout();
+    if ('ResizeObserver' in window) new ResizeObserver(layout).observe(track);
+    else window.addEventListener('resize', layout, { passive: true });
 });

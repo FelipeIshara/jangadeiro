@@ -1,4 +1,4 @@
-.line-beachwear { --line-hero-image: url("../../images/products/beachwear/image1.jpg"); --line-hero-image-ratio: 2.45734; --line-hero-focus-x: .72; --line-contact-image: url("../../images/products/beachwear/frame147.jpg"); }
+.line-beachwear { --line-hero-image: url("../../images/products/beachwear/image1.jpg"); --line-hero-image-ratio: 2.45734; --line-hero-focus-x: .72; --line-hero-head-top: .024; --line-contact-image: url("../../images/products/beachwear/frame147.jpg"); }
 .line-beachwear .line-print-gallery { align-self: start; }
 .line-beachwear .line-contact { background-size: auto, 100% 100%; }
 .line-beachwear .fiber-card:nth-child(1) .line-card-photo > img { width: 100%; height: 470.0px; left: 0; top: 0.0px; }
@@ -7,10 +7,10 @@
 .line-beachwear .weight-card-0 .weight-photo-viewport > img { width: 124.51%; height: 631.84px; left: -5.3%; top: -78.918px; }
 .line-beachwear .weight-card-1 .weight-photo-viewport > img { width: 109.26%; height: 554.47px; left: -8.34%; top: -9.997px; }
 .line-beachwear .weight-card-2 .weight-photo-viewport > img { width: 138.72%; height: 704.0px; left: -4.51%; top: 0.0px; }
-.line-beachwear .application-card-0 .application-photo > img { width: 107.24%; height: 427.512px; left: -5.69%; top: -17.531px; }
-.line-beachwear .application-card-1 .application-photo > img { width: 117.89%; height: 470.0px; left: -2.26%; top: -50.008px; }
-.line-beachwear .application-card-2 .application-photo > img { width: 110.12%; height: 438.98px; left: -5.06%; top: -69.983px; }
-.line-beachwear .application-card-3 .application-photo > img { width: 117.89%; height: 470.0px; left: 1.09%; top: -69.983px; }
+.line-beachwear .application-card-0 .application-photo > img { width: 107.24%; height: calc(427.512 * 100cqw / 274); left: -5.69%; top: calc(-17.531 * 100cqw / 274); }
+.line-beachwear .application-card-1 .application-photo > img { width: 117.89%; height: calc(470.0 * 100cqw / 274); left: -2.26%; top: calc(-50.008 * 100cqw / 274); }
+.line-beachwear .application-card-2 .application-photo > img { width: 110.12%; height: calc(438.98 * 100cqw / 274); left: -5.06%; top: calc(-69.983 * 100cqw / 274); }
+.line-beachwear .application-card-3 .application-photo > img { width: 117.89%; height: calc(470.0 * 100cqw / 274); left: 1.09%; top: calc(-69.983 * 100cqw / 274); }
 .line-beachwear .line-print-intro .line-divider { margin-bottom: 24px; }
 .line-beachwear .line-print-intro > p { margin-top: 24px; }
 .line-beachwear .line-print-intro em { font-family: "Birthstone Bounce", cursive; font-size: 28px; color: #d1412c; font-style: normal; }

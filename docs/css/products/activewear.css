@@ -1,10 +1,10 @@
-.line-activewear { --line-hero-image: url('../../images/products/activewear/image1.png'); --line-hero-image-ratio: 2.45734; --line-hero-focus-x: .73; --line-contact-image: url('../../images/products/activewear/frame147.png'); }
+.line-activewear { --line-hero-image: url('../../images/products/activewear/hero.webp'); --line-hero-image-ratio: 2.45734; --line-hero-focus-x: .72; --line-hero-head-top: .075; --line-contact-image: url('../../images/products/activewear/frame147.png'); }
 .line-activewear .weight-card-0 .weight-photo-viewport > img { width: 137.94%; height: 700px; left: -18.87%; top: -102px; }
 .line-activewear .weight-card-1 .weight-photo-viewport > img { width: 112.32%; height: 570px; left: -6.47%; top: -49px; }
 .line-activewear .weight-card-2 .weight-photo-viewport > img { width: 134.98%; height: 685px; left: -11.64%; top: -94px; }
-.line-activewear .application-card-1 .application-photo > img { width: 117.51%; height: 425px; left: -10.61%; top: -71px; }
-.line-activewear .application-card-2 .application-photo > img { width: 129.98%; height: 470px; left: -7.58%; top: -123px; }
-.line-activewear .application-card-3 .application-photo > img { width: 161.11%; height: 582px; left: -30.18%; top: -104px; }
+.line-activewear .application-card-1 .application-photo > img { width: 117.51%; height: calc(425 * 100cqw / 274); left: -10.61%; top: calc(-71 * 100cqw / 274); }
+.line-activewear .application-card-2 .application-photo > img { width: 129.98%; height: calc(470 * 100cqw / 274); left: -7.58%; top: calc(-123 * 100cqw / 274); }
+.line-activewear .application-card-3 .application-photo > img { width: 161.11%; height: calc(582 * 100cqw / 274); left: -30.18%; top: calc(-104 * 100cqw / 274); }
 .line-activewear .line-colors .swatch-fefefe { background: #fefefe; }
 .line-activewear .line-colors .swatch-f4eee8 { background: #f4eee8; }
 .line-activewear .line-colors .swatch-cac4bf { background: #cac4bf; }
