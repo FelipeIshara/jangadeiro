@@ -121,6 +121,9 @@ registrando a decisão tomada. O README contém os frames e o histórico técnic
 [ ] P21 - Nome do site nos resultados do Google.
     O cliente deseja Jangadeiro Têxtil no lugar do domínio como nome do site.
     A Home já possui esse título e recebeu og:site_name com o mesmo nome.
+    Em 17/12/2026, a Home também recebeu a meta description com a descrição
+    institucional fornecida pelo cliente. Após publicar, conferir o resumo
+    exibido na busca; o Google pode escolher ou truncar o texto conforme a busca.
     O usuário ainda não definiu o endereço público do novo site.
     Após essa definição, incluir dados estruturados WebSite na Home, com
     name Jangadeiro Têxtil e url da página inicial no domínio/subdomínio
@@ -157,8 +160,11 @@ registrando a decisão tomada. O README contém os frames e o histórico técnic
 [ ] P15 - Formulário antes da publicação.
     Validar em ambiente adequado SMTP, remetente/destinatário, Turnstile,
     sucesso/erro e anexo PDF. O envio real não foi testado nas tarefas visuais.
-    .env-example e valores padrão do PHP ainda citam Brasilway; conferir a
-    configuração correta sem sobrescrever credenciais existentes.
+    Em 16/12/2026, destinatário e modelo do email ajustados conforme cliente.
+    TO_EMAIL deve ser orlando.maia1@gmail.com também no servidor publicado;
+    atualizado o .env local, o exemplo e o padrão do PHP. Corpo e anexo foram
+    conferidos por montagem MIME sem conexão SMTP ou envio real.
+    Conferir a configuração de produção preservando credenciais existentes.
     ERROR_REDIRECT aponta por padrão para index2.html, que não existe, mas
     essa opção não é usada no fluxo atual; revisar sua necessidade ao tratar
     as respostas do formulário, sem assumir que isso já causa uma falha.

@@ -217,12 +217,16 @@
 .responsibility-people .responsibility-photo {
     grid-column: 1;
     grid-row: 1;
-    aspect-ratio: 547 / 457;
+    aspect-ratio: 1280 / 720;
     border-radius: 12px;
 }
 
 .responsibility-people p + p {
     margin-top: 32.4px;
+}
+
+@media (min-width: 1001px) {
+    .responsibility-people .responsibility-photo { align-self: center; }
 }
 
 .responsibility-values {

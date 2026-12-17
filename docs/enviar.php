@@ -313,10 +313,10 @@ function loadAppConfig(): array
     'SMTP_HOST'  => env('SMTP_HOST', 'smtp.kinghost.net'),
     'SMTP_USER'  => env('SMTP_USER'),
     'SMTP_PASS'  => env('SMTP_PASS'),
-    'TO_EMAIL'   => env('TO_EMAIL'),
-    'TO_NAME'    => env('TO_NAME', 'Brasilway'),
+    'TO_EMAIL'   => env('TO_EMAIL', 'orlando.maia1@gmail.com'),
+    'TO_NAME'    => env('TO_NAME', 'Equipe de RH - Jangadeiro Têxtil'),
     'FROM_EMAIL' => env('FROM_EMAIL'), // fallback abaixo
-    'FROM_NAME'  => env('FROM_NAME', 'Site Brasilway - Contato'),
+    'FROM_NAME'  => env('FROM_NAME', 'Jangadeiro Têxtil - Trabalhe Conosco'),
     'TURNSTILE_SECRET_KEY' => env('TURNSTILE_SECRET_KEY'),
 
     // redirects
@@ -335,31 +335,41 @@ function loadAppConfig(): array
   return $config;
 }
 
-function buildEmailTemplate(array $payload): array
+function buildEmailTemplate(array $payload, ?array $attachment = null): array
 {
   $safeName    = escapeHtml($payload['name']);
   $safeEmail   = escapeHtml($payload['email']);
   $safeCel     = escapeHtml($payload['cel']);
   $safeContent = nl2br(escapeHtml($payload['content']));
+  $attachmentName = $attachment['name'] ?? 'Não enviado.';
+  $safeAttachmentName = escapeHtml($attachmentName);
+  $subjectName = preg_replace('/[\r\n]+/', ' ', $payload['name']);
 
   $html = "
-    <h2>Novo contato do site</h2>
-    <p><strong>Nome:</strong> {$safeName}</p>
-    <p><strong>Email:</strong> {$safeEmail}</p>
+    <p>Olá, equipe de RH!</p>
+    <p>Uma nova candidatura foi recebida por meio da seção Trabalhe Conosco do site institucional.</p>
+    <p>Confira abaixo as informações fornecidas:</p>
+    <p><strong>Nome completo:</strong> {$safeName}</p>
     <p><strong>Celular:</strong> {$safeCel}</p>
-    <hr>
-    <p>{$safeContent}</p>
+    <p><strong>E-mail:</strong> {$safeEmail}</p>
+    <p><strong>Mensagem do candidato:</strong><br>{$safeContent}</p>
+    <p><strong>Anexo:</strong> {$safeAttachmentName}</p>
+    <p>Este e-mail foi gerado automaticamente a partir do formulário Trabalhe Conosco, disponível no site da empresa.</p>
   ";
 
   $text =
-    "Novo contato do site\n\n" .
-    "Nome: {$payload['name']}\n" .
-    "Email: {$payload['email']}\n" .
-    "Celular: {$payload['cel']}\n\n" .
-    "Mensagem:\n{$payload['content']}";
+    "Olá, equipe de RH!\n\n" .
+    "Uma nova candidatura foi recebida por meio da seção Trabalhe Conosco do site institucional.\n\n" .
+    "Confira abaixo as informações fornecidas:\n\n" .
+    "Nome completo: {$payload['name']}\n" .
+    "Celular: {$payload['cel']}\n" .
+    "E-mail: {$payload['email']}\n\n" .
+    "Mensagem do candidato:\n{$payload['content']}\n\n" .
+    "Anexo: {$attachmentName}\n\n" .
+    "Este e-mail foi gerado automaticamente a partir do formulário Trabalhe Conosco, disponível no site da empresa.";
 
   return [
-    'subject' => "{$safeName} - Site Jangadeiro - Trabalhe Conosco",
+    'subject' => "Trabalhe Conosco | Nova mensagem (site) – {$subjectName}",
     'html' => $html,
     'text' => $text,
   ];
@@ -399,7 +409,7 @@ function createMailer(array $config): PHPMailer
 
 function sendContactEmail(array $config, array $payload, ?array $attachment): void
 {
-  $template = buildEmailTemplate($payload);
+  $template = buildEmailTemplate($payload, $attachment);
 
   $mail = createMailer($config);
 
